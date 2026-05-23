@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鸣潮 - 全角色介绍 | Wuthering Waves Characters</title>
+<style>
+  :root {
+    --spectro: #FFD700;
+    --spectro-bg: #3d3520;
+    --havoc: #C77DFF;
+    --havoc-bg: #2a1a3e;
+    --fusion: #FF6B6B;
+    --fusion-bg: #3d1f1f;
+    --glacio: #7EC8E3;
+    --glacio-bg: #1a2e3d;
+    --aero: #7FFF7F;
+    --aero-bg: #1a3d1f;
+    --electro: #C77DFF;
+    --electro-bg: #2a1a3e;
+    --bg: #0a0a0f;
+    --card-bg: #12121a;
+    --text: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --gold: #c9a84c;
+    --gold-light: #e8d48b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(201,168,76,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(122,100,200,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(100,150,200,0.03) 0%, transparent 70%);
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    text-align: center;
+    padding: 80px 20px 40px;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 40%, #8b6914 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .hero .subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+  }
+  .hero .divider {
+    width: 80px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+    opacity: 0.6;
+  }
+  .hero .count-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 20px;
+    padding: 6px 20px;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+  }
+
+  /* ========== FILTER BAR ========== */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .filter-btn {
+    padding: 8px 20px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+  .filter-btn.active { background: var(--gold); color: #000; border-color: var(--gold); font-weight: 700; }
+  .filter-btn[data-element="Spectro"].active { background: var(--spectro); color: #000; border-color: var(--spectro); }
+  .filter-btn[data-element="Havoc"].active { background: var(--havoc); color: #fff; border-color: var(--havoc); }
+  .filter-btn[data-element="Fusion"].active { background: var(--fusion); color: #fff; border-color: var(--fusion); }
+  .filter-btn[data-element="Glacio"].active { background: var(--glacio); color: #000; border-color: var(--glacio); }
+  .filter-btn[data-element="Aero"].active { background: var(--aero); color: #000; border-color: var(--aero); }
+  .filter-btn[data-element="Electro"].active { background: #b44dff; color: #fff; border-color: #b44dff; }
+
+  .search-box {
+    padding: 8px 20px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.04);
+    color: var(--text);
+    font-size: 0.9rem;
+    outline: none;
+    min-width: 200px;
+    transition: border-color 0.3s;
+    letter-spacing: 1px;
+  }
+  .search-box:focus { border-color: var(--gold); }
+  .search-box::placeholder { color: rgba(255,255,255,0.3); }
+
+  /* ========== GRID ========== */
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 20px 40px 60px;
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+
+  /* ========== CARD ========== */
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+    cursor: pointer;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(201,168,76,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(201,168,76,0.05);
+  }
+  .card-image {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    position: relative;
+  }
+  .card-image-wrapper {
+    width: 100%;
+    height: 380px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-image-wrapper .card-image {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+  .card-image-wrapper .card-fallback {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+  .card-image-wrapper .rarity-stars {
+    position: absolute;
+    bottom: 16px;
+    z-index: 2;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+  .card-image-placeholder {
+    width: 100%;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-image-placeholder .element-symbol {
+    font-size: 6rem;
+    opacity: 0.3;
+    position: absolute;
+    transition: all 0.4s;
+  }
+  .card:hover .card-image-placeholder .element-symbol { opacity: 0.5; transform: scale(1.1); }
+  .card-image-placeholder .char-initial {
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.8);
+    z-index: 1;
+    text-shadow: 0 0 40px rgba(0,0,0,0.5);
+  }
+  .card-image-placeholder .rarity-stars {
+    position: absolute;
+    bottom: 16px;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+  .card-info {
+    padding: 20px;
+  }
+  .card-info .element-tag {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .card-info .element-tag.Spectro { background: rgba(255,215,0,0.15); color: var(--spectro); }
+  .card-info .element-tag.Havoc { background: rgba(199,125,255,0.15); color: var(--havoc); }
+  .card-info .element-tag.Fusion { background: rgba(255,107,107,0.15); color: var(--fusion); }
+  .card-info .element-tag.Glacio { background: rgba(126,200,227,0.15); color: var(--glacio); }
+  .card-info .element-tag.Aero { background: rgba(127,255,127,0.15); color: var(--aero); }
+  .card-info .element-tag.Electro { background: rgba(180,77,255,0.15); color: #b44dff; }
+  .card-info h2 {
+    font-size: 1.4rem;
+    margin: 6px 0;
+    letter-spacing: 1px;
+  }
+  .card-info .weapon {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+  .card-info .desc {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ========== MODAL ========== */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+  }
+  .modal-overlay.active { opacity: 1; visibility: visible; }
+  .modal {
+    background: var(--card-bg);
+    border-radius: 20px;
+    max-width: 800px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    transform: translateY(30px);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+  }
+  .modal-overlay.active .modal { transform: translateY(0); }
+  .modal-close {
+    position: sticky;
+    top: 16px;
+    float: right;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    margin-right: 16px;
+  }
+  .modal-close:hover { background: rgba(255,80,80,0.3); border-color: #f55; }
+  .modal-header {
+    padding: 30px 30px 0;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .modal-portrait {
+    width: 140px;
+    height: 200px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+  }
+  .modal-portrait-placeholder {
+    width: 140px;
+    height: 200px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.6);
+  }
+  .modal-meta { flex: 1; }
+  .modal-meta h2 { font-size: 2rem; letter-spacing: 2px; margin-bottom: 4px; }
+  .modal-meta .title-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin: 4px 4px 4px 0;
+  }
+  .modal-body {
+    padding: 24px 30px 30px;
+    line-height: 1.9;
+    color: var(--text-secondary);
+  }
+  .modal-body h3 {
+    color: var(--gold-light);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin: 20px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .modal-body h3:first-child { margin-top: 0; }
+  .modal-body .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .modal-body .detail-item {
+    background: rgba(255,255,255,0.03);
+    padding: 10px 14px;
+    border-radius: 10px;
+  }
+  .modal-body .detail-item .label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .modal-body .detail-item .value {
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .grid-container {
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      padding: 12px 16px 40px;
+    }
+    .card-image-placeholder, .card-image { height: 300px; }
+    .modal-header {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .modal-body .detail-grid { grid-template-columns: 1fr; }
+    .filter-bar { padding: 12px 10px; gap: 6px; }
+    .filter-btn { padding: 6px 14px; font-size: 0.78rem; }
+    .search-box { min-width: 140px; }
+  }
+
+  /* ========== SCROLLBAR ========== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card { animation: fadeInUp 0.6s ease backwards; }
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <h1>鸣 潮</h1>
+  <p class="subtitle">WUTHERING WAVES · 全角色图鉴</p>
+  <div class="divider"></div>
+  <span class="count-badge" id="charCount">共 0 位共鸣者</span>
+</section>
+
+<!-- ========== FILTERS ========== -->
+<div class="filter-bar" id="filterBar">
+  <button class="filter-btn active" data-element="All">全部</button>
+  <button class="filter-btn" data-element="Spectro" style="color:#FFD700;border-color:rgba(255,215,0,0.3)">✦ 光 · Spectro</button>
+  <button class="filter-btn" data-element="Havoc" style="color:#C77DFF;border-color:rgba(199,125,255,0.3)">◆ 暗 · Havoc</button>
+  <button class="filter-btn" data-element="Fusion" style="color:#FF6B6B;border-color:rgba(255,107,107,0.3)">♨ 火 · Fusion</button>
+  <button class="filter-btn" data-element="Glacio" style="color:#7EC8E3;border-color:rgba(126,200,227,0.3)">❄ 冰 · Glacio</button>
+  <button class="filter-btn" data-element="Aero" style="color:#7FFF7F;border-color:rgba(127,255,127,0.3)">☴ 风 · Aero</button>
+  <button class="filter-btn" data-element="Electro" style="color:#b44dff;border-color:rgba(180,77,255,0.3)">⚡ 雷 · Electro</button>
+  <input type="text" class="search-box" id="searchBox" placeholder="🔍 搜索角色名称...">
+</div>
+
+<!-- ========== CHARACTER GRID ========== -->
+<div class="grid-container" id="charGrid"></div>
+
+<!-- ========== MODAL ========== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<div class="footer">
+  <p>鸣潮 Wuthering Waves · 角色数据仅供展示参考 · 版权归属 Kuro Games</p>
+</div>
+
+<script>
+// ==================== CHARACTER DATA ====================
+const characters = [
+  // === SPECTRO 光 ===
+  {
+    id: 'rover-spectro',
+    name: '漂泊者·光',
+    nameEn: 'Rover (Spectro)',
+    element: 'Spectro',
+    elementCN: '光',
+    weapon: '迅刀',
+    rarity: 5,
+    gender: '自选',
+    faction: '漂泊者',
+    role: '主力输出 / 辅助',
+    birth: '未知',
+    desc: '失忆的漂泊者，在鸣潮世界中苏醒并踏上旅程。拥有操控光耀能量的能力，能够在战场上灵活穿梭，以迅刀发动华丽的连斩攻击。作为玩家的化身，漂泊者是故事的核心人物。',
+    story: '从沉睡中苏醒的漂泊者，失去了所有过往的记忆。在陌生的世界中，你将被卷入各方势力的纷争，逐步揭开这个世界隐藏的真相。作为共鸣者，你拥有操控光与暗双重属性的特殊天赋，这在整个鸣潮世界中都是极为罕见的能力。',
+    skills: ['普攻·光刃连斩', '共鸣技能·光耀突刺', '共鸣解放·天光裁决'],
+    imageGradient: 'linear-gradient(135deg, #3d3520 0%, #5a4a1a 30%, #8b7318 60%, #3d2e00 100%)',
+    symbol: '✦'
+  },
+  {
+    id: 'jinhsi',
+    name: '今汐',
+    nameEn: 'Jinhsi',
+    element: 'Spectro',
+    elementCN: '光',
+    weapon: '长刃',
+    rarity: 5,
+    gender: '女',
+    faction: '瑝珑·锦瑟',
+    role: '主力输出',
+    birth: '3月6日',
+    desc: '瑝珑锦瑟的少主，身份尊贵，容貌倾国。以华丽的长刃剑术闻名，光属性共鸣能力赋予她优雅而致命的战斗风格，每一击都如同艺术品般精美而致命。',
+    story: '作为锦瑟的少主，今汐自小便展现出惊人的共鸣天赋。她肩负着家族与瑝珑的期望，在优雅从容的外表下隐藏着坚定的意志。她的光之共鸣不仅体现在战斗中，更体现在她对理想世界的执着追求上。',
+    skills: ['普攻·锦瑟剑舞', '共鸣技能·光翎斩', '共鸣解放·千光幻月'],
+    imageGradient: 'linear-gradient(135deg, #4a3a20 0%, #6b5528 30%, #c9a84c 60%, #5a4020 100%)',
+    symbol: '✦'
+  },
+  {
+    id: 'verina',
+    name: '维里奈',
+    nameEn: 'Verina',
+    element: 'Spectro',
+    elementCN: '光',
+    weapon: '增幅器',
+    rarity: 5,
+    gender: '女',
+    faction: '瑝珑·远望',
+    role: '治疗辅助',
+    birth: '5月18日',
+    desc: '温柔善良的远望成员，拥有强大的治疗能力。维里奈使用增幅器为队友提供持续恢复，是队伍中不可或缺的支援角色。她的光之共鸣象征着生命与希望。',
+    story: '维里奈自幼便展现出治愈他人的天赋，她的共鸣能力与生命力紧密相连。加入远望后，她致力于用这份力量守护更多的人。在她温和的外表下，隐藏着不为人知的坚韧与决心。',
+    skills: ['普攻·光愈之触', '共鸣技能·治愈领域', '共鸣解放·生命之光'],
+    imageGradient: 'linear-gradient(135deg, #2d4020 0%, #4a6b28 30%, #7da84c 60%, #3d5a20 100%)',
+    symbol: '✦'
+  },
+  {
+    id: 'shorekeeper',
+    name: '守岸人',
+    nameEn: 'The Shorekeeper',
+    element: 'Spectro',
+    elementCN: '光',
+    weapon: '增幅器',
+    rarity: 5,
+    gender: '女',
+    faction: '黑海岸',
+    role: '辅助 / 副输出',
+    birth: '2月27日',
+    desc: '黑海岸的神秘守护者，常年驻守海岸线，抵御残象潮的侵袭。使用增幅器战斗，辅助能力出色，能运用光之共鸣为自身和队友提供强力的暴击增益和治疗保护。',
+    story: '守岸人的过去如同黑海岸的迷雾一般难以捉摸。她独自守护着海岸线，日复一日地对抗着残象潮。据说她曾是某次大潮汐的唯一幸存者，从此立下誓言，永不让悲剧重演。',
+    skills: ['普攻·岸潮拳', '共鸣技能·光盾壁垒', '共鸣解放·不灭守御'],
+    imageGradient: 'linear-gradient(135deg, #2a3540 0%, #3d5268 30%, #5a7a9b 60%, #2a3d50 100%)',
+    symbol: '✦'
+  },
+  {
+    id: 'phoebe',
+    name: '菲比',
+    nameEn: 'Phoebe',
+    element: 'Spectro',
+    elementCN: '光',
+    weapon: '增幅器',
+    rarity: 5,
+    gender: '女',
+    faction: '黎那汐塔',
+    role: '副输出',
+    birth: '8月15日',
+    desc: '黎那汐塔的年轻共鸣者，性格活泼开朗，对光之共鸣的运用充满了创意。菲比使用增幅器施展光属性攻击，在短时间内爆发大量光属性伤害，是光噪队的核心成员。',
+    story: '菲比出身于黎那汐塔的普通家庭，因意外觉醒共鸣能力而加入了共鸣者训练营。她天资聪颖，很快就掌握了光之共鸣的精髓，并以独特的战斗风格在训练营中脱颖而出。',
+    skills: ['普攻·光闪斩', '共鸣技能·耀光突进', '共鸣解放·光羽天降'],
+    imageGradient: 'linear-gradient(135deg, #3d3030 0%, #5a3d3d 30%, #8b5a5a 60%, #4d3030 100%)',
+    symbol: '✦'
+  },
+
+  // === HAVOC 暗 ===
+  {
+    id: 'rover-havoc',
+    name: '漂泊者·暗',
+    nameEn: 'Rover (Havoc)',
+    element: 'Havoc',
+    elementCN: '暗',
+    weapon: '迅刀',
+    rarity: 5,
+    gender: '自选',
+    faction: '漂泊者',
+    role: '主力输出',
+    birth: '未知',
+    desc: '漂泊者的暗属性形态，掌握混沌的湮灭之力。战斗风格更加狂暴激进，以暗蚀能量侵蚀敌人，造成持续性的高额伤害。暗形态下的漂泊者如同黑夜中的猎手，冷酷而致命。',
+    story: '在旅途中，漂泊者逐渐发现了自身暗之共鸣的另一面。这份力量源自深渊，充满了毁灭与混沌，但也正是在黑暗中，漂泊者找到了突破极限的钥匙。光明与黑暗，创造与毁灭，漂泊者必须学会平衡这两种截然相反的力量。',
+    skills: ['普攻·暗影连斩', '共鸣技能·湮灭突刺', '共鸣解放·永夜降临'],
+    imageGradient: 'linear-gradient(135deg, #1a0a2e 0%, #2d1045 30%, #4a1a6b 60%, #1a0a30 100%)',
+    symbol: '◆'
+  },
+  {
+    id: 'camellya',
+    name: '椿',
+    nameEn: 'Camellya',
+    element: 'Havoc',
+    elementCN: '暗',
+    weapon: '迅刀',
+    rarity: 5,
+    gender: '女',
+    faction: '黑海岸',
+    role: '主力输出',
+    birth: '2月14日',
+    desc: '黑海岸的精英战士，代号"椿"。以暗属性共鸣驱动双刀流战斗，速度极快，攻击如同暗影般难以捕捉。椿的实力在黑海岸中首屈一指，是公认的最强共鸣者之一。',
+    story: '椿的过去充满了战斗与牺牲。她在黑海岸的严酷环境中成长，经历了无数生死考验。她的双刀不仅是武器，更是她与逝去战友之间的羁绊。每一场战斗，她都带着战友的意志前行。',
+    skills: ['普攻·暗影双刃', '共鸣技能·暗蚀斩', '共鸣解放·千影葬送'],
+    imageGradient: 'linear-gradient(135deg, #200a30 0%, #38154d 30%, #5a2070 60%, #250a38 100%)',
+    symbol: '◆'
+  },
+  {
+    id: 'danjin',
+    name: '丹瑾',
+    nameEn: 'Danjin',
+    element: 'Havoc',
+    elementCN: '暗',
+    weapon: '迅刀',
+    rarity: 4,
+    gender: '男',
+    faction: '瑝珑·暗部',
+    role: '主力输出',
+    birth: '8月31日',
+    desc: '瑝珑暗部的精英成员，沉默寡言但实力强悍。丹瑾擅长以迅刀进行大范围的暗属性斩击，能将自身血液凝结成绯色的复仇之刃，在战场上如同一道暗色的风暴，所过之处敌人尽数湮灭。',
+    story: '丹瑾的身世成谜，他极少谈及自己的过去。在暗部中，他是最可靠的执行者，无论多么危险的任务都能完美完成。他那冷漠的外表下，隐藏着对同伴的深沉关怀。',
+    skills: ['普攻·暗刃风暴', '共鸣技能·湮灭斩', '共鸣解放·暗夜绝杀'],
+    imageGradient: 'linear-gradient(135deg, #1a1520 0%, #2d2040 30%, #4a3070 60%, #1a1030 100%)',
+    symbol: '◆'
+  },
+  {
+    id: 'taoqi',
+    name: '桃祈',
+    nameEn: 'Taoqi',
+    element: 'Havoc',
+    elementCN: '暗',
+    weapon: '长刃',
+    rarity: 4,
+    gender: '女',
+    faction: '瑝珑·天工',
+    role: '辅助 / 副输出',
+    birth: '2月25日',
+    desc: '桃祈是瑝珑天工的边防事务负责人，将暗之共鸣与长刃剑术完美融合。使用长刃进行沉稳有力的斩击，每次攻击都附带着暗蚀效果。她看似懒散却十分靠谱，在瑝珑的共鸣者中颇受欢迎。',
+    story: '桃祈是天工边防负责人，肩负着守护瑝珑边境的重任。她出身于武术世家，自小习武，后来在一次意外中觉醒了暗之共鸣。她不畏惧这份被视为"不祥"的力量，反而将其融入自己的武学之中，开创了独特的暗劲剑法。',
+    skills: ['普攻·暗劲斩', '共鸣技能·暗蚀爆破', '共鸣解放·混沌开天'],
+    imageGradient: 'linear-gradient(135deg, #251020 0%, #3d1830 30%, #602050 60%, #301028 100%)',
+    symbol: '◆'
+  },
+  {
+    id: 'roccia',
+    name: '洛可可',
+    nameEn: 'Roccia',
+    element: 'Havoc',
+    elementCN: '暗',
+    weapon: '臂铠',
+    rarity: 5,
+    gender: '女',
+    faction: '黎那汐塔',
+    role: '主力输出',
+    birth: '4月1日',
+    desc: '来自黎那汐塔的神秘少女，使用臂铠进行暗属性近战输出。洛可可操控暗蚀能量在战场上制造大范围的湮灭区域，对敌人造成持续性的暗属性伤害。',
+    story: '洛可可从小在黎那汐塔长大，这里的特殊环境让她与暗之共鸣建立了独特的联系。她的力量与其他暗属性共鸣者不同，更加柔和但同样致命。她来到瑝珑是为了寻找控制力量的更高境界。',
+    skills: ['普攻·暗流涌动', '共鸣技能·湮灭领域', '共鸣解放·深渊之门'],
+    imageGradient: 'linear-gradient(135deg, #1a0a25 0%, #301545 30%, #4d2070 60%, #200a35 100%)',
+    symbol: '◆'
+  },
+  {
+    id: 'cantarella',
+    name: '坎特蕾拉',
+    nameEn: 'Cantarella',
+    element: 'Havoc',
+    elementCN: '暗',
+    weapon: '增幅器',
+    rarity: 5,
+    gender: '女',
+    faction: '黎那汐塔',
+    role: '主力输出',
+    birth: '9月21日',
+    desc: '黎那汐塔的贵族共鸣者，气质高雅，法力精湛。坎特蕾拉的增幅器蕴含着暗之共鸣，每一次攻击都带着优雅与致命。她追求共鸣力量的极致，将暗之力量视为通往完美的途径。',
+    story: '坎特蕾拉出生于黎那汐塔的贵族家庭，自小接受严格的共鸣训练。她的暗之共鸣在成年时觉醒，从此实力更上一层。尽管出身高贵，她却选择了共鸣者的道路，希望用自己的力量守护珍视的一切。',
+    skills: ['普攻·贵族剑术', '共鸣技能·暗影华尔兹', '共鸣解放·终焉圆舞曲'],
+    imageGradient: 'linear-gradient(135deg, #1a0a28 0%, #2d1242 30%, #4a1d68 60%, #1d0a32 100%)',
+    symbol: '◆'
+  },
+
+  // === FUSION 火 ===
+  {
+    id: 'changli',
+    name: '长离',
+    nameEn: 'Changli',
+    element: 'Fusion',
+    elementCN: '火',
+    weapon: '长刃',
+    rarity: 5,
+    gender: '女',
+    faction: '瑝珑·凰',
+    role: '主力输出',
+    birth: '6月6日',
+    desc: '瑝珑"凰"组织的领袖，拥有最纯粹的火之共鸣。长离使用长刃进行烈焰斩击，战斗时如凤凰展翅，焚尽一切敌人。她的火焰不仅是武器，更是她意志的延伸。',
+    story: '长离自幼便展现出惊人的火焰共鸣天赋，被"凰"组织选中作为继承人培养。经历了严酷的训练与考验，她最终成长为瑝珑最强大的共鸣者之一。她肩负着守护瑝珑的重任，火焰是她最忠实的伙伴。',
+    skills: ['普攻·烈焰斩', '共鸣技能·凤凰冲击', '共鸣解放·烈焰焚天'],
+    imageGradient: 'linear-gradient(135deg, #3d1a0a 0%, #5a2810 30%, #8b4018 60%, #4d1a08 100%)',
+    symbol: '♨'
+  },
+  {
+    id: 'encore',
+    name: '安可',
+    nameEn: 'Encore',
+    element: 'Fusion',
+    elementCN: '火',
+    weapon: '增幅器',
+    rarity: 5,
+    gender: '女',
+    faction: '瑝珑·远望',
+    role: '副输出 / 辅助',
+    birth: '3月21日',
+    desc: '远望的天才研究员，将火焰共鸣与科技完美结合。安可使用增幅器释放高温能量束，对敌人造成穿透性的火焰伤害。她性格活泼好奇，对新事物永远充满探索欲。',
+    story: '安可从小就对共鸣科技充满兴趣，在远望的研究所中如鱼得水。她发明了许多将共鸣能量与科技结合的装置，其中增幅器就是她的得意之作。她相信科技与共鸣的结合将开创鸣潮世界的新纪元。',
+    skills: ['普攻·热射线', '共鸣技能·超载冲击', '共鸣解放·烈焰风暴'],
+    imageGradient: 'linear-gradient(135deg, #3d2010 0%, #5a3018 30%, #8b4520 60%, #4d2010 100%)',
+    symbol: '♨'
+  },
+  {
+    id: 'mortefi',
+    name: '莫特斐',
+    nameEn: 'Mortefi',
+    element: 'Fusion',
+    elementCN: '火',
+    weapon: '手枪',
+    rarity: 4,
+    gender: '男',
+    faction: '瑝珑·华胥',
+    role: '主力输出',
+    birth: '11月6日',
+    desc: '华胥研究院安全科成员，黑石应用领域专家。莫特斐的每一枪都蕴含着爆炸性的火焰能量，拥有将积压的情绪凝聚成火焰的能力。他的战斗风格狂野奔放，如同红龙般势不可挡。',
+    story: '莫特斐出生于新联邦，后定居瑝珑并加入华胥研究院。作为黑石研究专家，他深入研究黑石的应用，却在研究过程中意外觉醒了火焰共鸣。他将这份力量与枪械结合，创造了独树一帜的"红龙怒息"枪法。',
+    skills: ['普攻·烈焰射击', '共鸣技能·爆裂冲击', '共鸣解放·火山爆发'],
+    imageGradient: 'linear-gradient(135deg, #3d150a 0%, #5a200f 30%, #8b3018 60%, #4d1808 100%)',
+    symbol: '♨'
+  },
+  {
+    id: 'chixia',
+    name: '炽霞',
+    nameEn: 'Chixia',
+    element: 'Fusion',
+    elementCN: '火',
+    weapon: '手枪',
+    rarity: 4,
+    gender: '女',
+    faction: '瑝珑·天工',
+    role: '副输出',
+    birth: '4月18日',
+    desc: '瑝珑天工成员，以手枪施展高速的火焰射击，可以化热情为弹药。炽霞的性格如同她的名字一样炽热明亮，是队伍中的气氛制造者。在战场上，她如同一道红色的闪电，弹药与热情一样永不止息。',
+    story: '炽霞是瑝珑天工的成员，在瑝珑的街巷中长大，从小就有着不服输的性格。觉醒火焰共鸣后，她立即加入了共鸣者训练营，凭借过人的天赋和努力迅速成为正式共鸣者。她的梦想是成为像长离那样强大的火焰使用者。',
+    skills: ['普攻·炎刃连斩', '共鸣技能·烈焰突刺', '共鸣解放·赤焰天降'],
+    imageGradient: 'linear-gradient(135deg, #3d1008 0%, #5a180c 30%, #8b2518 60%, #4d1008 100%)',
+    symbol: '♨'
+  },
+  {
+    id: 'brant',
+    name: '布兰特',
+    nameEn: 'Brant',
+    element: 'Fusion',
+    elementCN: '火',
+    weapon: '迅刀',
+    rarity: 5,
+    gender: '男',
+    faction: '黎那汐塔',
+    role: '主力输出',
+    birth: '1月19日',
+    desc: '来自黎那汐塔的强大战士，以迅刀挥出灼热的火焰斩击。布兰特的战斗风格大开大合，每一次挥刀都带着焚尽万物的气势。他曾是黎那汐塔最年轻的将军，因某种原因离开了军队。',
+    story: '布兰特曾是黎那汐塔军方的传奇人物，年纪轻轻便晋升为将军。然而一场变故让他对军方的理念产生了质疑，最终选择离开。如今他作为自由共鸣者游历各地，用他的火焰之刃守护弱者。',
+    skills: ['普攻·焚天斩', '共鸣技能·烈焰突进', '共鸣解放·末日审判'],
+    imageGradient: 'linear-gradient(135deg, #3d1808 0%, #5a2210 30%, #8b3518 60%, #4d1a08 100%)',
+    symbol: '♨'
+  },
+
+  // === GLACIO 冰 ===
+  {
+    id: 'zhezhi',
+    name: '折枝',
+    nameEn: 'Zhezhi',
+    element: 'Glacio',
+    elementCN: '冰',
+    weapon: '增幅器',
+    rarity: 5,
+    gender: '女',
+    faction: '瑝珑·影',
+    role: '主力输出',
+    birth: '12月22日',
+    desc: '瑝珑影组织的精英忍者，以冰之共鸣驱动增幅器进行暗杀与支援。折枝的身法如冰雪般轻盈无声，她的攻击往往在敌人察觉之前就已经完成。冷漠的外表下隐藏着不为人知的温柔。',
+    story: '折枝从小被影组织收养并训练成为忍者。冰之共鸣赋予了她隐匿行踪的能力，也塑造了她冷淡的性格。但一次任务中邂逅的一位普通人，开始融化她冰封的内心。',
+    skills: ['普攻·寒冰斩', '共鸣技能·冰影步', '共鸣解放·千冰绝杀'],
+    imageGradient: 'linear-gradient(135deg, #0a1a2d 0%, #0f2845 30%, #18406b 60%, #081830 100%)',
+    symbol: '❄'
+  },
+  {
+    id: 'lingyang',
+    name: '凌阳',
+    nameEn: 'Lingyang',
+    element: 'Glacio',
+    elementCN: '冰',
+    weapon: '臂铠',
+    rarity: 5,
+    gender: '男',
+    faction: '瑝珑·远望',
+    role: '主力输出',
+    birth: '8月8日',
+    desc: '远望的冰属性研究员，通过臂铠精确控制低温能量。凌阳的性格冷静理性，战斗时如同精密仪器般精准无误。他追求冰之共鸣的极限，致力于将冰封之力发挥到极致。',
+    story: '凌阳是远望研究所最年轻的首席研究员，专攻低温共鸣能量。他相信冰之共鸣不仅仅是冻结，更是一种能量守恒与转化的艺术。他的研究为鸣潮世界的能源利用开辟了新的可能。',
+    skills: ['普攻·冰晶射击', '共鸣技能·绝对零度', '共鸣解放·冰河世纪'],
+    imageGradient: 'linear-gradient(135deg, #0a1528 0%, #102040 30%, #183068 60%, #081830 100%)',
+    symbol: '❄'
+  },
+  {
+    id: 'baizhi',
+    name: '白芷',
+    nameEn: 'Baizhi',
+    element: 'Glacio',
+    elementCN: '冰',
+    weapon: '增幅器',
+    rarity: 4,
+    gender: '女',
+    faction: '瑝珑·华胥',
+    role: '治疗辅助',
+    birth: '9月10日',
+    desc: '华胥研究院的冰属性研究员，主攻回音声态领域。白芷通过音感仪释放低温能量来稳定伤者的生命体征，并促进伤口愈合。未能实现的愿望以另一种形式伴她左右，赋予她疗愈弥生的力量。',
+    story: '白芷出生于医学世家，是华胥研究院的回音声态研究员。觉醒冰之共鸣后，她发现低温能量可以被用于医疗领域。经过多年研究，她开发出了一套独特的冰愈疗法，用召唤物"优昙"进行治疗，治愈了无数伤者。',
+    skills: ['普攻·冰晶之触', '共鸣技能·寒愈领域', '共鸣解放·冰愈之光'],
+    imageGradient: 'linear-gradient(135deg, #0a1a2a 0%, #102840 30%, #184068 60%, #081828 100%)',
+    symbol: '❄'
+  },
+  {
+    id: 'sanhua',
+    name: '散华',
+    nameEn: 'Sanhua',
+    element: 'Glacio',
+    elementCN: '冰',
+    weapon: '迅刀',
+    rarity: 4,
+    gender: '女',
+    faction: '瑝珑',
+    role: '副输出',
+    birth: '1月20日',
+    desc: '如今将肆虐风雪化为守护的力量，成为了寡言的守护者。散华以冰属性迅刀进行快速斩击，每一刀都带着刺骨的寒意，能够在战斗中冻结敌人的行动。她性格冷静沉着，是最保值的四星角色。',
+    story: '散华曾是瑝珑的一名普通守卫，在一次残象潮入侵中觉醒冰之共鸣，凭借这份力量保护了无数平民。此后她决心精进自己的剑术，成为更强大的共鸣者，守护瑝珑的和平。',
+    skills: ['普攻·寒冰斩', '共鸣技能·冰封冲击', '共鸣解放·永冻之刃'],
+    imageGradient: 'linear-gradient(135deg, #0a1525 0%, #102035 30%, #183060 60%, #081028 100%)',
+    symbol: '❄'
+  },
+  {
+    id: 'carlotta',
+    name: '珂莱塔',
+    nameEn: 'Carlotta',
+    element: 'Glacio',
+    elementCN: '冰',
+    weapon: '手枪',
+    rarity: 5,
+    gender: '女',
+    faction: '黎那汐塔',
+    role: '主力输出',
+    birth: '11月11日',
+    desc: '黎那汐塔的冰属性枪手，使用双枪施展优雅而致命的冰霜射击。珂莱塔的枪法如同冬日的暴风雪，华丽而不可阻挡。她是黎那汐塔贵族圈的明星，也是一位实力超群的共鸣者。',
+    story: '珂莱塔出身黎那汐塔的显赫家族，但她不甘心只做一个贵族小姐。觉醒冰之共鸣后，她毅然投身于战斗训练，最终成为黎那汐塔最受瞩目的枪手。她的目标是用自己的力量打破贵族与平民之间的隔阂。',
+    skills: ['普攻·冰霜剑舞', '共鸣技能·冰川斩', '共鸣解放·永冬降临'],
+    imageGradient: 'linear-gradient(135deg, #0a1828 0%, #102540 30%, #183d68 60%, #081830 100%)',
+    symbol: '❄'
+  },
+  {
+    id: 'youhu',
+    name: '釉瑚',
+    nameEn: 'Youhu',
+    element: 'Glacio',
+    elementCN: '冰',
+    weapon: '增幅器',
+    rarity: 4,
+    gender: '女',
+    faction: '瑝珑',
+    role: '辅助',
+    birth: '10月13日',
+    desc: '瑝珑的冰属性共鸣者，擅长使用增幅器制造冰晶护盾。釉瑚是团队中的重要防护角色，她的冰盾能够抵挡大量伤害。虽然看起来柔弱，但她的意志如同千年寒冰般坚不可摧。',
+    story: '釉瑚出身于瑝珑的民间，觉醒共鸣后被远望研究所招募。她对于冰之共鸣的防护应用有着独到的见解，开发的冰晶护盾技术在多次残象潮中保护了无数生命。',
+    skills: ['普攻·冰晶射击', '共鸣技能·冰盾守护', '共鸣解放·寒冰壁障'],
+    imageGradient: 'linear-gradient(135deg, #0a1528 0%, #102042 30%, #183265 60%, #081830 100%)',
+    symbol: '❄'
+  },
+
+  // === AERO 风 ===
+  {
+    id: 'rover-aero',
+    name: '漂泊者·风',
+    nameEn: 'Rover (Aero)',
+    element: 'Aero',
+    elementCN: '风',
+    weapon: '迅刀',
+    rarity: 5,
+    gender: '自选',
+    faction: '漂泊者',
+    role: '辅助 / 副输出',
+    birth: '未知',
+    desc: '漂泊者的风属性形态，掌握风蚀效应的力量。风形态下的漂泊者能够造成持续性的风蚀伤害，并为队友提供气动属性增益与治疗支援。风蚀效应可叠加多层，造成高额持续性伤害。',
+    story: '在2.2版本的潮汐任务中，漂泊者解锁了全新的气动属性形态。这份力量与风蚀效应紧密相连，让漂泊者从纯粹的输出者转变为能够辅助队伍的全能共鸣者。风之共鸣象征着自由与流动，漂泊者的旅途也由此进入了新的篇章。',
+    skills: ['普攻·风刃连斩', '共鸣技能·风蚀突刺', '共鸣解放·风之裁决'],
+    imageGradient: 'linear-gradient(135deg, #0a2d20 0%, #104a35 30%, #187050 60%, #083025 100%)',
+    symbol: '☴'
+  },
+  {
+    id: 'jiyan',
+    name: '忌炎',
+    nameEn: 'Jiyan',
+    element: 'Aero',
+    elementCN: '风',
+    weapon: '长刃',
+    rarity: 5,
+    gender: '男',
+    faction: '瑝珑·龙',
+    role: '主力输出',
+    birth: '12月14日',
+    desc: '瑝珑"龙"组织的将军，拥有强大的风之共鸣。忌炎使用长刃挥出撕裂一切的飓风斩击，是瑝珑最强大的战士之一。他责任心极强，将守护瑝珑视为自己的天职，在军民中威望极高。',
+    story: '忌炎出身军旅世家，自幼接受严格的军事训练。觉醒风之共鸣后，他迅速在军中崭露头角，最终成为"龙"组织的将军。他领导的部队在多次残象潮中战功赫赫，是瑝珑最坚实的防线。',
+    skills: ['普攻·疾风斩', '共鸣技能·风暴突进', '共鸣解放·青龙啸天'],
+    imageGradient: 'linear-gradient(135deg, #0a2d1a 0%, #104528 30%, #186b40 60%, #083018 100%)',
+    symbol: '☴'
+  },
+  {
+    id: 'jianxin',
+    name: '鉴心',
+    nameEn: 'Jianxin',
+    element: 'Aero',
+    elementCN: '风',
+    weapon: '臂铠',
+    rarity: 5,
+    gender: '女',
+    faction: '瑝珑·道',
+    role: '辅助 / 副输出',
+    birth: '4月6日',
+    desc: '瑝珑道组织的修行者，将风之共鸣与拳法融为一体。鉴心的战斗如同行云流水，以柔克刚。她性格恬淡，追求武道与心境的统一，是瑝珑最受尊敬的武者之一。',
+    story: '鉴心自幼在道观中修行，风之共鸣在她冥想时自然觉醒。她将这份力量融入拳法之中，创造了独特的"风拳"流派。她相信真正的力量来自于内心的平静，而非暴怒与仇恨。',
+    skills: ['普攻·流风拳', '共鸣技能·风之庇护', '共鸣解放·太虚清风'],
+    imageGradient: 'linear-gradient(135deg, #0a2d20 0%, #104535 30%, #186b50 60%, #083020 100%)',
+    symbol: '☴'
+  },
+  {
+    id: 'yangyang',
+    name: '秧秧',
+    nameEn: 'Yangyang',
+    element: 'Aero',
+    elementCN: '风',
+    weapon: '迅刀',
+    rarity: 4,
+    gender: '女',
+    faction: '瑝珑',
+    role: '副输出 / 辅助',
+    birth: '10月11日',
+    desc: '开朗活泼的瑝珑少女，使用迅刀进行风属性的快速攻击。秧秧是漂泊者最早结识的伙伴之一，她热情友善，总是乐于帮助他人。她的风之共鸣赋予了她敏捷的身手和乐观的性格。',
+    story: '秧秧在瑝珑郊外的村庄长大，觉醒风之共鸣时正值一次残象潮袭击。她用新获得的力量保护了村庄，从此决定踏上共鸣者之路。在遇到漂泊者后，她成为了最忠实的旅伴。',
+    skills: ['普攻·清风斩', '共鸣技能·风灵突进', '共鸣解放·旋风之舞'],
+    imageGradient: 'linear-gradient(135deg, #0a2d18 0%, #104528 30%, #186b38 60%, #083018 100%)',
+    symbol: '☴'
+  },
+  {
+    id: 'aalto',
+    name: '秋水',
+    nameEn: 'Aalto',
+    element: 'Aero',
+    elementCN: '风',
+    weapon: '手枪',
+    rarity: 4,
+    gender: '男',
+    faction: '黑海岸',
+    role: '辅助',
+    birth: '6月11日',
+    desc: '黑海岸的情报商人，如同大雾一般令人捉摸不透。秋水使用双枪进行灵活的远程支援，能够在战场上制造迷雾为队友创造有利的战斗环境。他笑脸迎人的外表下，与黑海岸有着千丝万缕的联系。',
+    story: '秋水出生于新联邦，如今作为情报商人在黑海岸活动。他看似玩世不恭，实则深不可测。他的气流操控能力不仅能用于战斗，更是收集情报的绝佳手段。在雾的一面，他是笑脸相迎的情报商人，另一面却隐藏着不为人知的秘密。',
+    skills: ['普攻·气流弹', '共鸣技能·风暴屏障', '共鸣解放·飓风之眼'],
+    imageGradient: 'linear-gradient(135deg, #0a2d22 0%, #104538 30%, #186b55 60%, #083022 100%)',
+    symbol: '☴'
+  },
+  {
+    id: 'ciaccona',
+    name: '夏空',
+    nameEn: 'Ciaccona',
+    element: 'Aero',
+    elementCN: '风',
+    weapon: '手枪',
+    rarity: 5,
+    gender: '女',
+    faction: '黎那汐塔',
+    role: '主力输出',
+    birth: '5月5日',
+    desc: '来自黎那汐塔的风属性枪手，以手枪施展如风般不可捉摸的射击术。夏空的战斗风格灵动飘逸，她的枪法如同微风般无形，又如风暴般猛烈。她是一位自由奔放的旅人，随心而行。',
+    story: '夏空在黎那汐塔的密林中长大，与自然有着深厚的羁绊。风之共鸣在她童年时便已觉醒，她能够感知风的情绪与流向。成年后她离开家乡，开始了周游世界的旅程，寻找风之共鸣的终极奥秘。',
+    skills: ['普攻·风之刃', '共鸣技能·疾风步', '共鸣解放·风暴华尔兹'],
+    imageGradient: 'linear-gradient(135deg, #0a2d15 0%, #104522 30%, #186b35 60%, #083015 100%)',
+    symbol: '☴'
+  },
+
+  // === ELECTRO 雷 ===
+  {
+    id: 'yinlin',
+    name: '吟霖',
+    nameEn: 'Yinlin',
+    element: 'Electro',
+    elementCN: '雷',
+    weapon: '增幅器',
+    rarity: 5,
+    gender: '女',
+    faction: '瑝珑·公共安全部',
+    role: '主力输出',
+    birth: '9月17日',
+    desc: '瑝珑公共安全部的精英特工，使用增幅器引导高压雷电进行远程打击。吟霖的雷电精准而致命，如同天罚般降临在敌人身上。她神秘莫测，在瑝珑的情报网络中扮演着关键角色。',
+    story: '吟霖的身世被列为影组织的最高机密。她精通情报收集与暗杀技术，雷电共鸣让她成为最令人畏惧的特工。但在冷漠的外表下，她有着自己的信条——只对真正的恶人出手。',
+    skills: ['普攻·雷电射击', '共鸣技能·雷击标记', '共鸣解放·雷霆天罚'],
+    imageGradient: 'linear-gradient(135deg, #1a0a3d 0%, #2d105a 30%, #4a188b 60%, #1a084d 100%)',
+    symbol: '⚡'
+  },
+  {
+    id: 'calcharo',
+    name: '卡卡罗',
+    nameEn: 'Calcharo',
+    element: 'Electro',
+    elementCN: '雷',
+    weapon: '长刃',
+    rarity: 5,
+    gender: '男',
+    faction: '瑝珑·佣兵',
+    role: '主力输出',
+    birth: '7月8日',
+    desc: '神秘的白发雇佣兵，使用长刃释放狂暴的雷电斩击。卡卡罗的实力深不可测，他的雷电共鸣极为强大，挥刀之间电闪雷鸣。他话少但实力派，是佣兵界最受信赖的王牌。',
+    story: '卡卡罗的来历无人知晓，他在某一天突然出现在瑝珑的佣兵公会，凭借压倒性的实力迅速成名。据说他曾独自击败过S级残象，但他本人对这些传闻从不置评。他为钱办事，但也有自己的底线。',
+    skills: ['普攻·雷刃斩', '共鸣技能·雷闪突进', '共鸣解放·万雷轰鸣'],
+    imageGradient: 'linear-gradient(135deg, #150a3d 0%, #20105a 30%, #35188b 60%, #15084d 100%)',
+    symbol: '⚡'
+  },
+  {
+    id: 'yuanwu',
+    name: '渊武',
+    nameEn: 'Yuanwu',
+    element: 'Electro',
+    elementCN: '雷',
+    weapon: '臂铠',
+    rarity: 4,
+    gender: '男',
+    faction: '瑝珑',
+    role: '副输出',
+    birth: '10月2日',
+    desc: '瑝珑的雷属性格斗家，精通雷煌拳和养生术。渊武是拳馆老板，为人处世颇为温和，有一种物质精神双重富足的余裕感。他的协同攻击触发方式极为简单，是新手友好的强力辅助。',
+    story: '渊武从小在瑝珑的格斗场中摸爬滚打，觉醒雷之共鸣后战斗力大增。他连续三届蝉联瑝珑格斗大赛冠军，但他并不满足于此。他渴望与更强的对手战斗，不断突破自己的极限。',
+    skills: ['普攻·雷霆拳', '共鸣技能·雷击波', '共鸣解放·雷神降世'],
+    imageGradient: 'linear-gradient(135deg, #180a3d 0%, #28105a 30%, #40188b 60%, #18084d 100%)',
+    symbol: '⚡'
+  },
+  {
+    id: 'xiangli-yao',
+    name: '相里要',
+    nameEn: 'Xiangli Yao',
+    element: 'Electro',
+    elementCN: '雷',
+    weapon: '臂铠',
+    rarity: 5,
+    gender: '男',
+    faction: '瑝珑·远望',
+    role: '主力输出',
+    birth: '8月23日',
+    desc: '远望研究所的雷属性科学家，通过臂铠将雷电共鸣与高科技武器相结合。相里要是远望最年轻的部门主管，他的发明极大地推动了共鸣科技的发展。战斗中他能释放高精度的雷电打击。',
+    story: '相里要是一位天才科学家，觉醒雷之共鸣后便致力于将这份力量与科技结合。他主导研发了多项革命性的共鸣武器系统，被誉为"远望的雷电大脑"。尽管成就斐然，他始终保持谦逊和好奇心。',
+    skills: ['普攻·电磁炮击', '共鸣技能·雷电场域', '共鸣解放·超电磁炮'],
+    imageGradient: 'linear-gradient(135deg, #1a0d3d 0%, #2d155a 30%, #4a208b 60%, #1a0a4d 100%)',
+    symbol: '⚡'
+  },
+  {
+    id: 'lumi',
+    name: '灯灯',
+    nameEn: 'Lumi',
+    element: 'Electro',
+    elementCN: '雷',
+    weapon: '长刃',
+    rarity: 4,
+    gender: '女',
+    faction: '瑝珑',
+    role: '副输出',
+    birth: '1月30日',
+    desc: '瑝珑的雷属性少女战士，以长刃施展电光石火般的快速斩击。灯灯的战斗风格灵动迅猛，她的刀速快到令人眼花缭乱。她是一个活泼可爱的少女，但在战斗中会展现出截然不同的专注与凌厉。',
+    story: '灯灯觉醒雷之共鸣的时间并不长，但她凭借着对速度的执着追求，迅速发展出了独特的迅雷刀法。她崇拜吟霖和卡卡罗这样的强大雷属性使用者，梦想有朝一日能与他们比肩。',
+    skills: ['普攻·电光斩', '共鸣技能·雷闪步', '共鸣解放·电光石火'],
+    imageGradient: 'linear-gradient(135deg, #1a0a3a 0%, #2d1055 30%, #4a1880 60%, #1a0848 100%)',
+    symbol: '⚡'
+  },
+  {
+    id: 'zani',
+    name: '赞妮',
+    nameEn: 'Zani',
+    element: 'Spectro',
+    elementCN: '光',
+    weapon: '长刃',
+    rarity: 5,
+    gender: '女',
+    faction: '黎那汐塔',
+    role: '主力输出',
+    birth: '3月15日',
+    desc: '来自黎那汐塔的光属性战士，以长刃施展华丽的圣光斩击。赞妮的战斗风格充满了爆发力，光之共鸣赋予了她超人的速度和力量。她为了寻找失踪的妹妹而来到瑝珑。',
+    story: '赞妮曾是黎那汐塔的一名普通工人，在妹妹被神秘组织掳走后觉醒光之共鸣。她踏上了寻找妹妹的旅程，途中经历了无数战斗与考验。光之共鸣指引着她的方向，她相信终有一天能与妹妹重逢。',
+    skills: ['普攻·光刃斩', '共鸣技能·圣光冲击', '共鸣解放·光辉审判'],
+    imageGradient: 'linear-gradient(135deg, #3d3520 0%, #5a4d28 30%, #8b7038 60%, #4d3820 100%)',
+    symbol: '✦'
+  },
+
+  // === V2.X-V3.4 新角色 ===
+  {
+    id: 'cartethyia',
+    name: '卡提希娅',
+    nameEn: 'Cartethyia',
+    element: 'Aero',
+    elementCN: '风',
+    weapon: '迅刀',
+    rarity: 5,
+    gender: '女',
+    faction: '黎那汐塔',
+    role: '主力输出',
+    birth: '7月20日',
+    desc: '黎那汐塔的风属性剑士，拥有强大的风蚀效应共鸣。卡提希娅的AOE能力极为出色，在群体战斗中如同风暴般席卷一切。她的风蚀效应可以持续侵蚀敌人，造成大量持续性伤害。',
+    story: '卡提希娅曾是黎那汐塔的贵族之女，因家族变故流落民间。流浪中她觉醒了风之共鸣，并发现了风蚀效应的奥秘。她自成一派，将传统剑术与风蚀之力完美结合，成为鸣潮世界最令人瞩目的新星之一。',
+    skills: ['普攻·风蚀斩', '共鸣技能·风暴侵蚀', '共鸣解放·飓风灭世'],
+    imageGradient: 'linear-gradient(135deg, #0a2d18 0%, #104a25 30%, #187040 60%, #083020 100%)',
+    symbol: '☴'
+  },
+  {
+    id: 'hiyuki',
+    name: '绯雪',
+    nameEn: 'Hiyuki',
+    element: 'Glacio',
+    elementCN: '冰',
+    weapon: '迅刀',
+    rarity: 5,
+    gender: '女',
+    faction: '瑝珑·影',
+    role: '主力输出',
+    birth: '1月28日',
+    desc: '3.3版本登场的冰属性最强主C，拥有双形态战斗能力——常态红裙与冰巫爆发形态。绯雪的冰之共鸣达到了前所未知的境界，自带霸体和冻结效果，大范围AOE清屏能力极强。',
+    story: '绯雪出身于瑝珑影组织的暗部，但她选择了与组织不同的道路。她在极北之地修行多年，领悟了冰之共鸣的终极形态。回到瑝珑后，她以压倒性的实力成为新一代的冰系天花板，3.4版本将迎来专属队友洛瑟菈。',
+    skills: ['普攻·冰华斩', '共鸣技能·冰巫觉醒', '共鸣解放·永冻冰河'],
+    imageGradient: 'linear-gradient(135deg, #0a1a35 0%, #102850 30%, #184080 60%, #081835 100%)',
+    symbol: '❄'
+  },
+  {
+    id: 'sigrika',
+    name: '西格莉卡',
+    nameEn: 'Sigrika',
+    element: 'Aero',
+    elementCN: '风',
+    weapon: '臂铠',
+    rarity: 5,
+    gender: '女',
+    faction: '新联邦',
+    role: '主力输出',
+    birth: '9月5日',
+    desc: '新联邦的风属性格斗家，以臂铠释放风压冲击。西格莉卡的战斗风格围绕声骸技能展开，被誉为"声骸女王"。她的每一次攻击都伴随着声骸之力的加持，输出能力极为恐怖。',
+    story: '西格莉卡是新联邦声骸研究项目的产物，她的身体经过特殊改造，可以与声骸产生前所未有的共鸣。尽管获得了强大的力量，她却一直在寻找恢复"正常"的方法。仇远是她最重要的队友，两人的声骸协同能产生惊人的化学反应。',
+    skills: ['普攻·风压拳', '共鸣技能·声骸共鸣', '共鸣解放·风暴使徒'],
+    imageGradient: 'linear-gradient(135deg, #0a2d20 0%, #104a30 30%, #187050 60%, #083025 100%)',
+    symbol: '☴'
+  },
+  {
+    id: 'aemeath',
+    name: '爱弥斯',
+    nameEn: 'Aemeath',
+    element: 'Fusion',
+    elementCN: '火',
+    weapon: '迅刀',
+    rarity: 5,
+    gender: '女',
+    faction: '新联邦',
+    role: '主力输出',
+    birth: '4月12日',
+    desc: '新联邦的火属性战士，拥有独特的双形态战斗系统——小爱近战形态与机兵飞天轰炸形态。爱弥斯的二段解放可造成百万级核弹伤害，是当前版本公认的最强火系主C之一。',
+    story: '爱弥斯是新联邦机甲部队的王牌驾驶员，与她的专属机甲"机兵"有着深厚的情感羁绊。在战场上，她与机兵融为一体，以压倒性的火力碾压一切敌人。震谐火队的核心，配合琳奈和莫宁可激活全队偏谐Buff。',
+    skills: ['普攻·烈焰斩击', '共鸣技能·机兵召唤', '共鸣解放·核爆烈焰'],
+    imageGradient: 'linear-gradient(135deg, #3d1a08 0%, #5a2810 30%, #8b4020 60%, #4d1a08 100%)',
+    symbol: '♨'
+  },
+  {
+    id: 'luhesi',
+    name: '陆赫斯',
+    nameEn: 'Luuk Herssen',
+    element: 'Spectro',
+    elementCN: '光',
+    weapon: '臂铠',
+    rarity: 5,
+    gender: '男',
+    faction: '瑝珑·星炬学院',
+    role: '主力输出',
+    birth: '未知',
+    desc: '星炬学院共鸣医疗科的主执医生，金发眼镜的温柔校医。陆赫斯独创"集谐"空中战斗流派，以空中三形态普攻（环/破/曜）为核心，通过日髓能流进入"黄金的裁量"状态，造成毁灭性的衍射爆发伤害。',
+    story: '陆赫斯是星炬学院最受欢迎的教师，白天为学生疗伤问诊，夜晚则化身为对抗残象的战士。他将医学知识与共鸣理论完美结合，研发出了基于"集谐偏移"理论的全新战斗系统。他的臂铠"白昼之脊"不仅是武器，更是他医疗理念的延伸——以最小的伤害换取最大的和平。',
+    skills: ['普攻·环破曜斩', '共鸣技能·斩杀日冕', '共鸣解放·黄金的裁量'],
+    imageGradient: 'linear-gradient(135deg, #3d3520 0%, #5a5028 30%, #8b7840 60%, #4d4020 100%)',
+    symbol: '✦'
+  },
+  {
+    id: 'augusta',
+    name: '奥古斯塔',
+    nameEn: 'Augusta',
+    element: 'Electro',
+    elementCN: '雷',
+    weapon: '长刃',
+    rarity: 5,
+    gender: '女',
+    faction: '黎那汐塔',
+    role: '主力输出',
+    birth: '10月18日',
+    desc: '黎那汐塔的雷电女王，使用长刃进行华丽的雷电斩击。奥古斯塔拥有独特的时间停止机制，能在战斗中冻结敌人。与尤诺组成"日月同辉"组合，数值爆炸，操作轮椅，是版本最强输出之一。',
+    story: '奥古斯塔是黎那汐塔最古老家族的后裔，掌握着控制时间的禁忌之力。她的雷之共鸣与众不同，蕴含着时间法则的碎片。尤诺是她唯一认可的搭档，两人联手时能发挥出超越常理的力量。',
+    skills: ['普攻·雷光斩', '共鸣技能·时停领域', '共鸣解放·日月齐辉'],
+    imageGradient: 'linear-gradient(135deg, #1a0a40 0%, #2d1060 30%, #4a1890 60%, #1a0850 100%)',
+    symbol: '⚡'
+  },
+  {
+    id: 'iuno',
+    name: '尤诺',
+    nameEn: 'Iuno',
+    element: 'Aero',
+    elementCN: '风',
+    weapon: '臂铠',
+    rarity: 5,
+    gender: '女',
+    faction: '黎那汐塔',
+    role: '副输出 / 辅助',
+    birth: '6月21日',
+    desc: '黎那汐塔的风属性辅助，奥古斯塔的最佳搭档。尤诺能提供90%的重击伤害加成，是"日月同辉"组合的另一半。她的辅助能力极为出色，同时自身也具备不俗的输出能力。',
+    story: '尤诺与奥古斯塔自幼相识，两人的命运从出生起就紧密相连。她选择了辅助的道路，以风之力增强奥古斯塔的雷击威力。在日月同辉的光芒下，任何敌人都将在她们面前灰飞烟灭。',
+    skills: ['普攻·风灵弹', '共鸣技能·月之祝福', '共鸣解放·日月同辉'],
+    imageGradient: 'linear-gradient(135deg, #0a2d22 0%, #104a38 30%, #187058 60%, #083028 100%)',
+    symbol: '☴'
+  },
+  {
+    id: 'phrolova',
+    name: '弗洛洛',
+    nameEn: 'Phrolova',
+    element: 'Havoc',
+    elementCN: '暗',
+    weapon: '增幅器',
+    rarity: 5,
+    gender: '女',
+    faction: '残星会',
+    role: '主力输出',
+    birth: '3月30日',
+    desc: '残星会的暗属性法师，以声骸技能为核心驱动战斗。弗洛洛可自由切换场上与场下输出，配合坎特蕾拉组成"海的女儿"暗队。她的声骸之力深不可测，是黑海岸区域最令人畏惧的存在。',
+    story: '弗洛洛曾是残星会的一名普通成员，因一次意外接触了远古声骸而获得了超凡的力量。她的声骸共鸣远超常人，能够操控多个声骸同时作战。尽管身处残星会，她有着自己的正义准则。',
+    skills: ['普攻·暗影弹', '共鸣技能·声骸召唤', '共鸣解放·暗海深渊'],
+    imageGradient: 'linear-gradient(135deg, #1a0a35 0%, #2d1050 30%, #4a1880 60%, #1a0840 100%)',
+    symbol: '◆'
+  },
+  {
+    id: 'galbrena',
+    name: '嘉贝莉娜',
+    nameEn: 'Galbrena',
+    element: 'Fusion',
+    elementCN: '火',
+    weapon: '手枪',
+    rarity: 5,
+    gender: '女',
+    faction: '新联邦',
+    role: '主力输出',
+    birth: '8月25日',
+    desc: '新联邦的火属性枪手，以双枪进行远程火焰打击。嘉贝莉娜是声骸火队的核心，配合露帕和布兰特组成强力火队。她的输出依赖声骸技能和专属武器，在高手手中能发挥出惊人的伤害。',
+    story: '嘉贝莉娜是新联邦最年轻的精英特工，从小接受严格的枪械训练。觉醒火之共鸣后，她将火焰能量注入子弹中，创造出了独一无二的烈焰枪术。她的双枪"日炎"与"月炎"是新联邦科技的巅峰之作。',
+    skills: ['普攻·烈焰射击', '共鸣技能·声骸弹幕', '共鸣解放·日炎审判'],
+    imageGradient: 'linear-gradient(135deg, #3d1508 0%, #5a200f 30%, #8b351a 60%, #4d1808 100%)',
+    symbol: '♨'
+  },
+  {
+    id: 'mornye',
+    name: '莫宁',
+    nameEn: 'Mornye',
+    element: 'Fusion',
+    elementCN: '火',
+    weapon: '长刃',
+    rarity: 5,
+    gender: '男',
+    faction: '瑝珑·远望',
+    role: '治疗辅助',
+    birth: '11月3日',
+    desc: '瑝珑远望的防御型辅助，基于防御力提供治疗和护盾。莫宁的Outro技能提供25%的伤害加深，是当前版本最泛用的三号位之一。他的存在能大幅提升队伍的生存能力和输出上限。',
+    story: '莫宁是远望研究所防御系统部门的主管，他将防御共鸣研究推向了新的高度。他的护盾技术基于"以守为攻"的理念——最佳的防御就是为攻击创造最好的条件。在震谐火队中，他是不可或缺的基石。',
+    skills: ['普攻·炎盾射击', '共鸣技能·烈焰守护', '共鸣解放·不灭壁垒'],
+    imageGradient: 'linear-gradient(135deg, #3d1a08 0%, #5a2810 30%, #8b4020 60%, #4d1a08 100%)',
+    symbol: '♨'
+  },
+  {
+    id: 'lynae',
+    name: '琳奈',
+    nameEn: 'Lynae',
+    element: 'Spectro',
+    elementCN: '光',
+    weapon: '手枪',
+    rarity: 5,
+    gender: '女',
+    faction: '瑝珑·远望',
+    role: '辅助 / 副输出',
+    birth: '2月14日',
+    desc: '瑝珑远望的光属性通用辅助，能提供全队伤害加成和解放伤害Buff。琳奈是最泛用的辅助角色之一，几乎可以融入任何队伍。她的聚怪能力在群体战斗中尤为出色，是当前版本最推荐的辅助之一。',
+    story: '琳奈是远望研究所最年轻的天才科学家，专攻共鸣能量增幅技术。她的发明"共鸣增幅器"可以显著提升队友的共鸣输出。尽管年纪轻轻，她已是鸣潮世界公认的顶级辅助研究者，被誉为"共鸣增幅领域的第一人"。',
+    skills: ['普攻·光灵弹幕', '共鸣技能·增幅领域', '共鸣解放·光之赞歌'],
+    imageGradient: 'linear-gradient(135deg, #3d3520 0%, #5a4a1a 30%, #8b7318 60%, #3d2e00 100%)',
+    symbol: '✦'
+  },
+  {
+    id: 'denia',
+    name: '达妮娅',
+    nameEn: 'Denia',
+    element: 'Fusion',
+    elementCN: '火',
+    weapon: '增幅器',
+    rarity: 5,
+    gender: '女',
+    faction: '新联邦',
+    role: '副输出',
+    birth: '9月15日',
+    desc: '新联邦的火属性副C，爱弥斯体系的关键拼图。达妮娅使用增幅器提供火属性后台输出和解放伤害增幅，是爱弥斯队伍中不可或缺的角色。她的加入让震谐火队达到了完全体形态。',
+    story: '达妮娅是新联邦地下格斗场的传奇人物，以燃烧的斗志征服了无数对手。被爱弥斯发掘后，她加入了新联邦的精英共鸣者队伍。尽管外表粗犷，她对伙伴有着近乎执着的忠诚。',
+    skills: ['普攻·烈焰弹', '共鸣技能·火场增幅', '共鸣解放·炼狱冲击'],
+    imageGradient: 'linear-gradient(135deg, #3d1008 0%, #5a180c 30%, #8b2818 60%, #4d1008 100%)',
+    symbol: '♨'
+  },
+  {
+    id: 'chisa',
+    name: '千咲',
+    nameEn: 'Chisa',
+    element: 'Havoc',
+    elementCN: '暗',
+    weapon: '长刃',
+    rarity: 5,
+    gender: '女',
+    faction: '瑝珑·影',
+    role: '辅助 / 治疗',
+    birth: '5月18日',
+    desc: '瑝珑影组织的暗属性辅助，使用长刃提供防御无视和聚怪效果。千咲是效应队的核心辅助，同时具备治疗、增伤和生存能力。在绯雪队伍中，她是激活冰巫形态的关键角色。',
+    story: '千咲的身世与影组织的秘密实验有关，她的暗之共鸣被人工强化到了极限。尽管经历了非人的实验，她依然保持着温柔的本性。她选择用这份力量守护他人，而非复仇。',
+    skills: ['普攻·暗影斩', '共鸣技能·暗蚀领域', '共鸣解放·千影守护'],
+    imageGradient: 'linear-gradient(135deg, #1a0a30 0%, #2d1048 30%, #4a1870 60%, #1a0838 100%)',
+    symbol: '◆'
+  },
+  {
+    id: 'buling',
+    name: '卜灵',
+    nameEn: 'Buling',
+    element: 'Electro',
+    elementCN: '雷',
+    weapon: '增幅器',
+    rarity: 4,
+    gender: '女',
+    faction: '黑海岸',
+    role: '治疗辅助',
+    birth: '未知',
+    desc: '黑海岸客卿，梦州方士，鉴心的小师妹。卜灵集治疗、增伤、控制于一体，被誉为"四星守岸人"。通过重击消耗标记为队友恢复生命，共鸣解放生成五雷阵周期性造成导电伤害，延奏技提供全队伤害加深。',
+    story: '卜灵自幼在梦州修行方术，机缘巧合下觉醒了雷之共鸣。她拜入鉴心同门，研习将传统方术与共鸣之力融合的独特技艺。学成后受黑海岸之邀成为客卿，以方术和雷之共鸣守护海岸线。尽管仅为四星评价，但她在战场上的辅助能力绝不逊于任何五星支援角色。',
+    skills: ['普攻·雷过小山', '共鸣技能·五雷阵', '共鸣解放·飞雷诀归一'],
+    imageGradient: 'linear-gradient(135deg, #1a0a38 0%, #2d1055 30%, #4a1885 60%, #1a0845 100%)',
+    symbol: '⚡'
+  },
+  {
+    id: 'qiuyuan',
+    name: '仇远',
+    nameEn: 'Qiuyuan',
+    element: 'Aero',
+    elementCN: '风',
+    weapon: '迅刀',
+    rarity: 5,
+    gender: '男',
+    faction: '瑝珑·重州/明庭',
+    role: '副输出 / 辅助',
+    birth: '12月8日',
+    desc: '瑝珑重州的声骸专精辅助，为队伍提供声骸技能伤害加成。仇远是西格莉卡的最佳搭档，他的声骸共鸣Buff能让声骸依赖型角色的输出大幅提升。在声骸队中几乎是必带角色。',
+    story: '仇远是新联邦声骸研究所的首席研究员，他发现了声骸能量与共鸣能量之间的转化规律。他的战斗方式独树一帜——通过与声骸的深度共鸣来增幅全队的战斗能力。西格莉卡是他最重要的研究伙伴和战友。',
+    skills: ['普攻·风刃冲击', '共鸣技能·声骸共鸣阵', '共鸣解放·万骸归宗'],
+    imageGradient: 'linear-gradient(135deg, #0a2d1a 0%, #104528 30%, #186b40 60%, #083018 100%)',
+    symbol: '☴'
+  },
+  {
+    id: 'lupa',
+    name: '露帕',
+    nameEn: 'Lupa',
+    element: 'Fusion',
+    elementCN: '火',
+    weapon: '长刃',
+    rarity: 5,
+    gender: '女',
+    faction: '黎那汐塔',
+    role: '副输出',
+    birth: '11月22日',
+    desc: '黎那汐塔的火属性副C，嘉贝莉娜火队的重要成员。露帕提供火属性后台输出和团队增伤，与布兰特组成经典的双火辅助体系。她的火焰长刃挥舞时如同狼啸般狂野。',
+    story: '露帕是黎那汐塔边陲部落的战士，因部落被毁而踏上复仇之路。在旅途中她学会了控制自己的怒火，将仇恨化为守护的力量。如今她与嘉贝莉娜并肩作战，用火焰之刃守护新的家园。',
+    skills: ['普攻·炎狼斩', '共鸣技能·烈焰咆哮', '共鸣解放·火狼降世'],
+    imageGradient: 'linear-gradient(135deg, #3d180a 0%, #5a2510 30%, #8b3818 60%, #4d1a0a 100%)',
+    symbol: '♨'
+  },
+  {
+    id: 'lucy',
+    name: '露西',
+    nameEn: 'Lucy',
+    element: 'Spectro',
+    elementCN: '光',
+    weapon: '手枪',
+    rarity: 5,
+    gender: '女',
+    faction: '赛博朋克联动·夜之城',
+    role: '主力输出',
+    birth: '未知',
+    desc: '3.4版本赛博朋克联动限定角色，来自夜之城的天才网络黑客。露西使用单分子线进行华丽的光属性远程攻击，战斗风格高机动性且充满霓虹美学。作为联动限定角色，可能不会复刻。',
+    story: '露西是夜之城最传奇的网络黑客之一，她的名字在暗网中如雷贯耳。一次意外的数据风暴将她卷入了鸣潮的世界。在这个陌生的地方，她的黑客能力与光之共鸣产生了奇妙的共鸣，单分子线成为了她最致命的武器。',
+    skills: ['普攻·霓虹射击', '共鸣技能·单分子线', '共鸣解放·数据风暴'],
+    imageGradient: 'linear-gradient(135deg, #3d3050 0%, #5a4080 30%, #8b60b0 60%, #4d3050 100%)',
+    symbol: '✦'
+  },
+  {
+    id: 'rebecca',
+    name: '丽贝卡',
+    nameEn: 'Rebecca',
+    element: 'Electro',
+    elementCN: '雷',
+    weapon: '手枪',
+    rarity: 5,
+    gender: '女',
+    faction: '赛博朋克联动·夜之城',
+    role: '副输出 / 辅助',
+    birth: '未知',
+    desc: '3.4版本赛博朋克联动角色，通过活动免费获取的五星共鸣者。丽贝卡是夜之城的野生佣兵，使用手枪、霰弹枪和机枪进行近距离重火力爆发。她与露西互拐形成独立体系，附带无敌和免伤机制。',
+    story: '丽贝卡是夜之城街头最疯狂的佣兵，她的小小身躯里蕴含着惊人的破坏力。被卷入鸣潮世界后，她迅速适应了新环境，将雷之共鸣注入了她心爱的枪械中。作为免费五星，她是零氪玩家在3.4版本的最大福利。',
+    skills: ['普攻·枪火风暴', '共鸣技能·雷弹幕', '共鸣解放·毁灭射击'],
+    imageGradient: 'linear-gradient(135deg, #200a40 0%, #351060 30%, #501890 60%, #200850 100%)',
+    symbol: '⚡'
+  },
+  {
+    id: 'lucilla',
+    name: '洛瑟菈',
+    nameEn: 'Lucilla',
+    element: 'Glacio',
+    elementCN: '冰',
+    weapon: '增幅器',
+    rarity: 5,
+    gender: '女',
+    faction: '瑝珑·星炬学院',
+    role: '副输出 / 辅助',
+    birth: '12月25日',
+    desc: '3.4版本下半登场的冰属性辅助，星炬学院的院长。洛瑟菈是绯雪的专属售后角色，被称为"冰系Exodia"。她引入调律Break支援机制和冰属性Chafe效应，拥有双模态（霜渐+声骸）和爆衣光背形态。',
+    story: '洛瑟菈是星炬学院的创始人和首任院长，致力于培养新一代的共鸣者。她的冰之共鸣与众不同——不仅可以冻结敌人，更能"冻结"队友的负面状态。3.4版本她终于以可玩角色的身份登场，完成了绯雪冰队的最后一块拼图。',
+    skills: ['普攻·冰晶术', '共鸣技能·霜渐领域', '共鸣解放·冰之学院'],
+    imageGradient: 'linear-gradient(135deg, #0a1a38 0%, #102855 30%, #184080 60%, #081838 100%)',
+    symbol: '❄'
+  }
+];
+
+// ==================== CHARACTER IMAGES ====================
+const characterImages = {
+  'rover-spectro': 'https://static.wikia.nocookie.net/wutheringwaves/images/4/47/Resonator_Rover.png/revision/latest?cb=20240523011434',
+  'jinhsi': 'https://static.wikia.nocookie.net/wutheringwaves/images/f/f5/Resonator_Jinhsi.png/revision/latest?cb=20240628171752',
+  'verina': 'https://static.wikia.nocookie.net/wutheringwaves/images/4/4d/Resonator_Verina.png/revision/latest?cb=20240523015325',
+  'shorekeeper': 'https://static.wikia.nocookie.net/wutheringwaves/images/d/da/Resonator_Shorekeeper.png/revision/latest?cb=20240929033648',
+  'phoebe': 'https://static.wikia.nocookie.net/wutheringwaves/images/b/b7/Resonator_Phoebe.png/revision/latest?cb=20250213184424',
+  'rover-havoc': 'https://static.wikia.nocookie.net/wutheringwaves/images/4/47/Resonator_Rover.png/revision/latest?cb=20240523011434',
+  'rover-aero': 'https://static.wikia.nocookie.net/wutheringwaves/images/4/47/Resonator_Rover.png/revision/latest?cb=20240523011434',
+  'camellya': 'https://static.wikia.nocookie.net/wutheringwaves/images/9/9f/Resonator_Camellya.png/revision/latest?cb=20241116001919',
+  'danjin': 'https://static.wikia.nocookie.net/wutheringwaves/images/1/1f/Resonator_Danjin.png/revision/latest?cb=20240523015142',
+  'taoqi': 'https://static.wikia.nocookie.net/wutheringwaves/images/6/66/Resonator_Taoqi.png/revision/latest?cb=20240523015200',
+  'roccia': 'https://static.wikia.nocookie.net/wutheringwaves/images/1/1a/Resonator_Roccia.png/revision/latest?cb=20250102034114',
+  'cantarella': 'https://static.wikia.nocookie.net/wutheringwaves/images/c/cd/Resonator_Cantarella.png/revision/latest?cb=20250327030321',
+  'changli': 'https://static.wikia.nocookie.net/wutheringwaves/images/1/11/Resonator_Changli.png/revision/latest?cb=20240629210403',
+  'encore': 'https://static.wikia.nocookie.net/wutheringwaves/images/4/42/Resonator_Encore.png/revision/latest?cb=20240523015109',
+  'mortefi': 'https://static.wikia.nocookie.net/wutheringwaves/images/4/4f/Resonator_Mortefi.png/revision/latest?cb=20240523015259',
+  'chixia': 'https://static.wikia.nocookie.net/wutheringwaves/images/1/10/Resonator_Chixia.png/revision/latest?cb=20240523010958',
+  'brant': 'https://static.wikia.nocookie.net/wutheringwaves/images/d/df/Resonator_Brant.png/revision/latest?cb=20250213184622',
+  'zhezhi': 'https://static.wikia.nocookie.net/wutheringwaves/images/a/a0/Resonator_Zhezhi.png/revision/latest?cb=20240812052258',
+  'lingyang': 'https://static.wikia.nocookie.net/wutheringwaves/images/3/39/Resonator_Lingyang.png/revision/latest?cb=20240523015345',
+  'baizhi': 'https://static.wikia.nocookie.net/wutheringwaves/images/2/2a/Resonator_Baizhi.png/revision/latest?cb=20240523015334',
+  'sanhua': 'https://static.wikia.nocookie.net/wutheringwaves/images/d/d4/Resonator_Sanhua.png/revision/latest?cb=20240523015219',
+  'carlotta': 'https://static.wikia.nocookie.net/wutheringwaves/images/d/d6/Resonator_Carlotta.png/revision/latest?cb=20250102025428',
+  'youhu': 'https://static.wikia.nocookie.net/wutheringwaves/images/9/93/Resonator_Youhu.png/revision/latest?cb=20240929033850',
+  'jiyan': 'https://static.wikia.nocookie.net/wutheringwaves/images/d/da/Resonator_Jiyan.png/revision/latest?cb=20240523015123',
+  'jianxin': 'https://static.wikia.nocookie.net/wutheringwaves/images/0/00/Resonator_Jianxin.png/revision/latest?cb=20240523015413',
+  'yangyang': 'https://static.wikia.nocookie.net/wutheringwaves/images/c/cf/Resonator_Yangyang.png/revision/latest?cb=20240523011247',
+  'aalto': 'https://static.wikia.nocookie.net/wutheringwaves/images/1/1c/Resonator_Aalto.png/revision/latest?cb=20240523015427',
+  'ciaccona': 'https://static.wikia.nocookie.net/wutheringwaves/images/2/24/Resonator_Ciaccona.png/revision/latest?cb=20250429222234',
+  'yinlin': 'https://static.wikia.nocookie.net/wutheringwaves/images/4/41/Resonator_Yinlin.png/revision/latest?cb=20240523015514',
+  'calcharo': 'https://static.wikia.nocookie.net/wutheringwaves/images/1/16/Resonator_Calcharo.png/revision/latest?cb=20240523015359',
+  'yuanwu': 'https://static.wikia.nocookie.net/wutheringwaves/images/d/d6/Resonator_Yuanwu.png/revision/latest?cb=20240523015241',
+  'xiangli-yao': 'https://static.wikia.nocookie.net/wutheringwaves/images/1/16/Resonator_Xiangli_Yao.png/revision/latest?cb=20260330182959',
+  'lumi': 'https://static.wikia.nocookie.net/wutheringwaves/images/f/f3/Resonator_Lumi.png/revision/latest?cb=20241116002925',
+  'zani': 'https://static.wikia.nocookie.net/wutheringwaves/images/1/12/Resonator_Zani.png/revision/latest?cb=20250429222139',
+  'cartethyia': 'https://static.wikia.nocookie.net/wutheringwaves/images/d/d6/Resonator_Cartethyia.png/revision/latest?cb=20250610083508',
+  'hiyuki': 'https://static.wikia.nocookie.net/wutheringwaves/images/8/8e/Resonator_Hiyuki.png/revision/latest?cb=20260501160450',
+  'sigrika': 'https://static.wikia.nocookie.net/wutheringwaves/images/6/67/Resonator_Sigrika.png/revision/latest?cb=20260319201628',
+  'aemeath': 'https://static.wikia.nocookie.net/wutheringwaves/images/e/e8/Resonator_Aemeath.png/revision/latest?cb=20260203014703',
+  'augusta': 'https://static.wikia.nocookie.net/wutheringwaves/images/a/a5/Resonator_Augusta.png/revision/latest?cb=20250827031031',
+  'iuno': 'https://static.wikia.nocookie.net/wutheringwaves/images/8/8c/Resonator_Iuno.png/revision/latest?cb=20250827031142',
+  'phrolova': 'https://static.wikia.nocookie.net/wutheringwaves/images/a/a2/Resonator_Phrolova.png/revision/latest?cb=20250727105200',
+  'galbrena': 'https://static.wikia.nocookie.net/wutheringwaves/images/5/57/Resonator_Galbrena.png/revision/latest?cb=20251008035601',
+  'mornye': 'https://static.wikia.nocookie.net/wutheringwaves/images/2/25/Resonator_Mornye.png/revision/latest?cb=20260101050827',
+  'lynae': 'https://static.wikia.nocookie.net/wutheringwaves/images/3/34/Resonator_Lynae.png/revision/latest?cb=20260101050739',
+  'denia': 'https://static.wikia.nocookie.net/wutheringwaves/images/c/cc/Resonator_Denia.png/revision/latest?cb=20260326172412',
+  'chisa': 'https://static.wikia.nocookie.net/wutheringwaves/images/d/d7/Resonator_Chisa.png/revision/latest?cb=20251018043830',
+  'qiuyuan': 'https://static.wikia.nocookie.net/wutheringwaves/images/d/da/Resonator_Qiuyuan.png/revision/latest?cb=20251008035512',
+  'lupa': 'https://static.wikia.nocookie.net/wutheringwaves/images/d/d1/Resonator_Lupa.png/revision/latest?cb=20250610083417',
+  'lucy': 'https://static.wikia.nocookie.net/wutheringwaves/images/5/57/Resonator_Lucy.png/revision/latest?cb=20260515182654',
+  'rebecca': 'https://static.wikia.nocookie.net/wutheringwaves/images/b/bd/Resonator_Rebecca.png/revision/latest?cb=20260515182729',
+  'lucilla': 'https://static.wikia.nocookie.net/wutheringwaves/images/a/a0/Resonator_Lucilla.png/revision/latest?cb=20251126044952',
+  'luhesi': 'https://static.wikia.nocookie.net/wutheringwaves/images/e/eb/Resonator_Luuk_Herssen.png/revision/latest?cb=20260330181213',
+  'buling': 'https://static.wikia.nocookie.net/wutheringwaves/images/7/70/Resonator_Buling.png/revision/latest?cb=20251018043729'
+};
+
+// ==================== TEAM COMPOSITIONS ====================
+const characterTeams = {
+  'rover-spectro': [
+    { name: '光主核心队', members: ['漂泊者·光', '散华', '维里奈'], desc: '光主+散华提供快速协奏，维里奈保证生存，适合新手过渡' }
+  ],
+  'rover-aero': [
+    { name: '风主风蚀队', members: ['漂泊者·风', '卡提希娅', '夏空'], desc: '风主提供风蚀效应和治疗支援，强化风蚀队生存能力' },
+    { name: '风主辅助队', members: ['忌炎', '漂泊者·风', '守岸人'], desc: '风主为忌炎提供气动属性增益和治疗，替代治疗位' }
+  ],
+  'jinhsi': [
+    { name: '今汐顶级队', members: ['今汐', '折枝', '守岸人'], desc: '极致对单，T0.5级别，折枝增伤+守岸人暴击拐，适合深塔全息' },
+    { name: '龙凤合鸣', members: ['今汐', '长离', '维里奈'], desc: '今汐+长离双C组合，操作感极强，上限高' },
+    { name: '平民今汐', members: ['今汐', '吟霖', '维里奈'], desc: '吟霖提供雷属性协同，维里奈保证治疗' }
+  ],
+  'verina': [
+    { name: '泛用治疗', members: ['任意主C', '任意副C', '维里奈'], desc: '五星通用治疗，全队增伤+复活，几乎适用所有队伍' }
+  ],
+  'shorekeeper': [
+    { name: '万能辅助', members: ['任意主C', '任意副C', '守岸人'], desc: '五星暴击暴伤辅助+治疗，当前版本最保值角色，适用所有队伍' },
+    { name: '今汐顶级队', members: ['今汐', '折枝', '守岸人'], desc: '极致对单阵容' },
+    { name: '绯雪配队', members: ['绯雪', '千咲', '守岸人'], desc: '没有琳奈时的替代方案' }
+  ],
+  'phoebe': [
+    { name: '光噪队', members: ['赞妮', '菲比', '光主'], desc: '首个效应队伍，菲比提供光噪效应支持' }
+  ],
+  'rover-havoc': [
+    { name: '暗主过渡队', members: ['漂泊者·暗', '散华', '维里奈'], desc: '前期暗队过渡，后期建议替换为椿或弗洛洛' }
+  ],
+  'camellya': [
+    { name: '椿顶级队', members: ['椿', '散华', '守岸人'], desc: '经典暗队，散华提供基础BUFF，高生存稳定输出' },
+    { name: '椿豪华队', members: ['椿', '爱弥斯', '守岸人'], desc: '爱弥斯提供暗属性深化加成，上限更高' },
+    { name: '平民椿队', members: ['椿', '散华', '维里奈'], desc: '四星武器也能通关深塔，性价比极高' }
+  ],
+  'danjin': [
+    { name: '丹瑾暗队', members: ['丹瑾', '散华', '维里奈'], desc: '四星暗队，丹瑾大范围AOE清怪能力强' }
+  ],
+  'taoqi': [
+    { name: '桃祈辅助队', members: ['任意主C', '桃祈', '守岸人'], desc: '桃祈提供暗蚀辅助和副输出' }
+  ],
+  'roccia': [
+    { name: '洛可可暗队', members: ['弗洛洛', '坎特蕾拉', '洛可可'], desc: '暗队完全体之一，声骸技能循环' },
+    { name: '洛可可辅助队', members: ['椿', '洛可可', '守岸人'], desc: '洛可可提供大范围湮灭区域辅助' }
+  ],
+  'cantarella': [
+    { name: '海的女儿', members: ['弗洛洛', '坎特蕾拉', '守岸人'], desc: 'T0.5暗队，声骸技能为核心，坎特蕾拉提供暗属性增益' },
+    { name: '暗队完全体', members: ['弗洛洛', '洛可可', '坎特蕾拉'], desc: '越打越强，暗属性声骸循环' }
+  ],
+  'changli': [
+    { name: '凤凰船旗', members: ['长离', '布兰特', '露帕'], desc: 'T0.5火队，上限T0但需要手法，经典强力组合' },
+    { name: '龙凤合鸣', members: ['今汐', '长离', '维里奈'], desc: '今汐+长离双C，操作感极强' }
+  ],
+  'encore': [
+    { name: '安可火队', members: ['安可', '莫特斐', '维里奈'], desc: '远望火队，安可提供科技+火焰输出' },
+    { name: '安可辅助队', members: ['长离', '安可', '守岸人'], desc: '安可副C+辅助，提供火焰增幅' }
+  ],
+  'mortefi': [
+    { name: '忌炎风队', members: ['忌炎', '莫特斐', '守岸人'], desc: '莫特斐是忌炎最佳四星搭档，提供重击加成' },
+    { name: '奥古斯塔平民队', members: ['奥古斯塔', '莫特斐', '维里奈'], desc: '没有尤诺时的替代方案' }
+  ],
+  'chixia': [
+    { name: '炽霞过渡队', members: ['炽霞', '散华', '维里奈'], desc: '新手过渡火队，后期建议替换' }
+  ],
+  'brant': [
+    { name: '布兰特火队', members: ['长离', '布兰特', '露帕'], desc: '经典双火辅助体系' },
+    { name: '爱弥斯火队', members: ['爱弥斯', '达妮娅', '布兰特'], desc: '布兰特提供火焰副C输出' }
+  ],
+  'zhezhi': [
+    { name: '珂莱塔冰队', members: ['珂莱塔', '折枝', '守岸人'], desc: '极致对单，折枝是最佳冰队副C' },
+    { name: '今汐配队', members: ['今汐', '折枝', '守岸人'], desc: '折枝同样适配今汐光队' }
+  ],
+  'lingyang': [
+    { name: '凌阳冰队', members: ['凌阳', '散华', '维里奈'], desc: '已被绯雪取代，不建议重点培养' }
+  ],
+  'baizhi': [
+    { name: '白芷治疗', members: ['任意主C', '任意副C', '白芷'], desc: '四星冰愈治疗，新手首选治疗之一' }
+  ],
+  'sanhua': [
+    { name: '万能四星副C', members: ['任意主C', '散华', '守岸人'], desc: '协奏速度极快，最保值的四星角色，适配几乎所有队伍' }
+  ],
+  'carlotta': [
+    { name: '珂莱塔顶级队', members: ['珂莱塔', '折枝', '守岸人'], desc: 'T0.5对单王者，折枝增伤+守岸人暴击拐' },
+    { name: '珂莱塔平民队', members: ['珂莱塔', '散华', '维里奈'], desc: '散华替代折枝，性价比高' },
+    { name: '绯雪替代队', members: ['绯雪', '洛瑟菈', '珂莱塔'], desc: '有绯雪后珂莱塔可转副C' }
+  ],
+  'youhu': [
+    { name: '釉瑚防护队', members: ['任意主C', '釉瑚', '任意治疗'], desc: '釉瑚提供冰盾防护，适合高压环境' }
+  ],
+  'jiyan': [
+    { name: '忌炎风队', members: ['忌炎', '莫特斐', '守岸人'], desc: '经典风队，莫特斐是忌炎最佳四星搭档' },
+    { name: '忌炎新风队', members: ['忌炎', '尤诺', '夏空'], desc: '高频共鸣触发荣光套增伤，T0.5' },
+    { name: '忌炎双C队', members: ['忌炎', '夏空', '守岸人'], desc: '双风切人玩法，上限高' }
+  ],
+  'jianxin': [
+    { name: '鉴心辅助队', members: ['任意主C', '鉴心', '守岸人'], desc: '鉴心提供风之庇护和副输出' }
+  ],
+  'yangyang': [
+    { name: '秧秧新手队', members: ['漂泊者', '秧秧', '白芷'], desc: '新手开荒铁三角，秧秧是最早结识的伙伴' }
+  ],
+  'aalto': [
+    { name: '秋水辅助队', members: ['忌炎', '秋水', '维里奈'], desc: '秋水提供风属性气流支援' }
+  ],
+  'ciaccona': [
+    { name: '夏空风队', members: ['卡提希娅', '夏空', '守岸人'], desc: '夏空增强风属性伤害，适合风蚀队' },
+    { name: '夏空双风队', members: ['忌炎', '夏空', '守岸人'], desc: '双风切人，高玩专属' }
+  ],
+  'yinlin': [
+    { name: '吟霖雷队', members: ['相里要', '吟霖', '守岸人'], desc: '雷属性远程打击+科技武器' },
+    { name: '吟霖辅助队', members: ['今汐', '吟霖', '维里奈'], desc: '吟霖提供雷属性协同标记' }
+  ],
+  'calcharo': [
+    { name: '卡卡罗雷队', members: ['卡卡罗', '吟霖', '维里奈'], desc: '经典雷队，但当前版本强度不足，深塔表现一般' }
+  ],
+  'yuanwu': [
+    { name: '渊武雷队', members: ['卡卡罗', '渊武', '维里奈'], desc: '四星雷队过渡方案' }
+  ],
+  'xiangli-yao': [
+    { name: '相里要雷队', members: ['相里要', '吟霖', '守岸人'], desc: '高科技雷队，远望雷电大脑' }
+  ],
+  'lumi': [
+    { name: '灯灯雷队', members: ['相里要', '灯灯', '守岸人'], desc: '灯灯提供雷属性辅助和副输出' }
+  ],
+  'zani': [
+    { name: '赞妮光队', members: ['赞妮', '菲比', '赞妮'], desc: '光噪队的调律Break变体' }
+  ],
+  'cartethyia': [
+    { name: '风蚀顶级队', members: ['卡提希娅', '夏空', '千咲'], desc: 'T0超模风蚀队，AOE清屏之王，数值飞升' },
+    { name: '风蚀过渡队', members: ['卡提希娅', '夏空', '维里奈'], desc: '没有千咲时的替代方案' }
+  ],
+  'hiyuki': [
+    { name: '绯雪顶级队', members: ['绯雪', '琳奈', '千咲'], desc: 'T0天花板，琳奈15%全伤害增幅，千咲防御无视' },
+    { name: '绯雪舒适队', members: ['绯雪', '守岸人', '千咲'], desc: '没有琳奈时的替代，守岸人提供暴击拐' },
+    { name: '绯雪完全体', members: ['绯雪', '洛瑟菈', '千咲'], desc: '3.4版本完全体，洛瑟菈冰系Exodia售后' }
+  ],
+  'sigrika': [
+    { name: '声骸女王队', members: ['西格莉卡', '仇远', '守岸人'], desc: 'T0声骸体系，仇远几乎为必带角色' },
+    { name: '声骸AOE队', members: ['西格莉卡', '仇远', '夏空'], desc: '适合海墟环境的大范围清怪' }
+  ],
+  'aemeath': [
+    { name: '震谐火核弹队', members: ['爱弥斯', '琳奈', '莫宁'], desc: 'T0版本最强，三震谐全队偏谐Buff，百万核弹' },
+    { name: '爱弥斯火队', members: ['爱弥斯', '达妮娅', '莫宁'], desc: '达妮娅火属性解放增幅' },
+    { name: '爱弥斯聚爆队', members: ['爱弥斯', '达妮娅', '千咲'], desc: '聚爆流，破防无视抗性' }
+  ],
+  'augusta': [
+    { name: '日月同辉', members: ['奥古斯塔', '尤诺', '守岸人'], desc: 'T0版本最强之一，数值爆炸，操作轮椅，时停机制' },
+    { name: '奥古斯塔平民队', members: ['奥古斯塔', '莫特斐', '维里奈'], desc: '无尤诺时的替代，F2P友好' }
+  ],
+  'iuno': [
+    { name: '日月同辉', members: ['奥古斯塔', '尤诺', '守岸人'], desc: '90%重击伤害加成，奥古斯塔的最佳搭档' }
+  ],
+  'phrolova': [
+    { name: '暗海声骸队', members: ['弗洛洛', '坎特蕾拉', '守岸人'], desc: 'T0.5，声骸技能为核心，海的女儿' },
+    { name: '暗队完全体', members: ['弗洛洛', '洛可可', '坎特蕾拉'], desc: '声骸循环暗队，越战越强' }
+  ],
+  'galbrena': [
+    { name: '声骸火队', members: ['嘉贝莉娜', '仇远', '守岸人'], desc: 'T0.5声骸火队，持续输出' },
+    { name: '火狼队', members: ['嘉贝莉娜', '露帕', '莫宁'], desc: '露帕+莫宁双火辅助' }
+  ],
+  'mornye': [
+    { name: '震谐火队', members: ['爱弥斯', '琳奈', '莫宁'], desc: '莫宁提供25%伤害加深Outro+防御盾' },
+    { name: '泛用三号位', members: ['任意主C', '任意副C', '莫宁'], desc: '强力通用三号位，泛用性强' }
+  ],
+  'lynae': [
+    { name: '泛用辅助', members: ['任意主C', '琳奈', '守岸人'], desc: '最泛用辅助，能奶能拐能聚怪' },
+    { name: '震谐火队', members: ['爱弥斯', '琳奈', '莫宁'], desc: '全伤害加成+解放伤害Buff' }
+  ],
+  'denia': [
+    { name: '爱弥斯火队', members: ['爱弥斯', '达妮娅', '莫宁'], desc: '火属性后台输出+解放伤害增幅' }
+  ],
+  'chisa': [
+    { name: '效应队核心', members: ['任意主C', '千咲', '守岸人'], desc: '千咲提供聚怪+增伤+生存，效应队核心辅助' },
+    { name: '绯雪队', members: ['绯雪', '琳奈', '千咲'], desc: '激活绯雪冰巫形态的关键角色' }
+  ],
+  'qiuyuan': [
+    { name: '声骸专辅', members: ['西格莉卡', '仇远', '守岸人'], desc: '仇远声骸共鸣Buff，西格莉卡必带' },
+    { name: '嘉贝莉娜队', members: ['嘉贝莉娜', '仇远', '守岸人'], desc: '声骸火队核心辅助' }
+  ],
+  'lupa': [
+    { name: '火狼队', members: ['嘉贝莉娜', '露帕', '莫宁'], desc: '火属性后台输出+团队增伤' },
+    { name: '长离火队', members: ['长离', '布兰特', '露帕'], desc: '经典双火辅助变体' }
+  ],
+  'lucy': [
+    { name: '赛博联动队', members: ['露西', '丽贝卡', '守岸人'], desc: '3.4联动限定，双人互拐独立体系，无敌免伤' }
+  ],
+  'rebecca': [
+    { name: '赛博联动队', members: ['露西', '丽贝卡', '守岸人'], desc: '免费五星，与露西互拐，新手福音' }
+  ],
+  'lucilla': [
+    { name: '冰系Exodia', members: ['绯雪', '洛瑟菈', '千咲'], desc: '3.4版本冰队完全体，调律Break+Chafe效应' },
+    { name: '珂莱塔冰队', members: ['珂莱塔', '洛瑟菈', '守岸人'], desc: '洛瑟菈也可辅助珂莱塔' }
+  ],
+  'luhesi': [
+    { name: '陆赫斯平民队', members: ['陆赫斯', '散华', '莫宁'], desc: '散华提供38%普攻增伤，莫宁提供增伤护盾，性价比极高' },
+    { name: '陆赫斯顶配队', members: ['陆赫斯', '琳奈', '莫宁'], desc: '版本伤害天花板，琳奈供给谐度，莫宁增伤护盾，黄金裁量核爆' },
+    { name: '陆赫斯过渡队', members: ['陆赫斯', '散华', '维里奈'], desc: '前期开荒过渡，维里奈保证生存' }
+  ],
+  'buling': [
+    { name: '暗潮速切队', members: ['弗洛洛', '坎特蕾拉', '卜灵'], desc: '卜灵提供治疗+15%全伤害加深，速切爆发' },
+    { name: '技能强化队', members: ['今汐', '长离', '卜灵'], desc: '卜灵叠至55%共鸣技能加成，强化双C技能输出' },
+    { name: '风蚀增伤队', members: ['卡提希娅', '夏空', '卜灵'], desc: '卜灵增益链大幅提升技能伤害，风蚀队新拼图' }
+  ]
+};
+
+// ==================== CHARACTER PV VIDEOS ====================
+const characterVideos = {
+  'rover-spectro': 'https://search.bilibili.com/all?keyword=鸣潮+漂泊者+展示PV',
+  'jinhsi': 'videos/jinhsi.mp4',
+  'verina': 'https://search.bilibili.com/all?keyword=鸣潮+维里奈+展示PV',
+  'shorekeeper': 'videos/shorekeeper.mp4',
+  'phoebe': 'videos/phoebe.mp4',
+  'rover-havoc': 'https://search.bilibili.com/all?keyword=鸣潮+漂泊者+暗+展示PV',
+  'rover-aero': 'https://search.bilibili.com/all?keyword=鸣潮+漂泊者+风+展示PV',
+  'camellya': 'videos/camellya.mp4',
+  'danjin': 'https://search.bilibili.com/all?keyword=鸣潮+丹瑾+展示PV',
+  'taoqi': 'https://search.bilibili.com/all?keyword=鸣潮+桃祈+展示PV',
+  'roccia': 'videos/roccia.mp4',
+  'cantarella': 'videos/cantarella.mp4',
+  'changli': 'videos/changli.mp4',
+  'encore': 'https://search.bilibili.com/all?keyword=鸣潮+安可+展示PV',
+  'mortefi': 'https://search.bilibili.com/all?keyword=鸣潮+莫特斐+展示PV',
+  'chixia': 'https://search.bilibili.com/all?keyword=鸣潮+炽霞+展示PV',
+  'brant': 'videos/brant.mp4',
+  'zhezhi': 'videos/zhezhi.mp4',
+  'lingyang': 'https://search.bilibili.com/all?keyword=鸣潮+凌阳+展示PV',
+  'baizhi': 'https://search.bilibili.com/all?keyword=鸣潮+白芷+展示PV',
+  'sanhua': 'https://search.bilibili.com/all?keyword=鸣潮+散华+展示PV',
+  'carlotta': 'videos/carlotta.mp4',
+  'youhu': 'https://search.bilibili.com/all?keyword=鸣潮+釉瑚+展示PV',
+  'jiyan': 'videos/jiyan.mp4',
+  'jianxin': 'https://search.bilibili.com/all?keyword=鸣潮+鉴心+展示PV',
+  'yangyang': 'https://search.bilibili.com/all?keyword=鸣潮+秧秧+展示PV',
+  'aalto': 'https://search.bilibili.com/all?keyword=鸣潮+秋水+展示PV',
+  'ciaccona': 'videos/ciaccona.mp4',
+  'yinlin': 'videos/yinlin.mp4',
+  'calcharo': 'https://search.bilibili.com/all?keyword=鸣潮+卡卡罗+展示PV',
+  'yuanwu': 'https://search.bilibili.com/all?keyword=鸣潮+渊武+展示PV',
+  'xiangli-yao': 'videos/xiangli-yao.mp4',
+  'lumi': 'https://search.bilibili.com/all?keyword=鸣潮+灯灯+展示PV',
+  'zani': 'videos/zani.mp4',
+  'cartethyia': 'videos/cartethyia.mp4',
+  'hiyuki': 'https://search.bilibili.com/all?keyword=鸣潮+绯雪+展示PV',
+  'sigrika': 'https://search.bilibili.com/all?keyword=鸣潮+西格莉卡+展示PV',
+  'aemeath': 'https://search.bilibili.com/all?keyword=鸣潮+爱弥斯+展示PV',
+  'augusta': 'https://search.bilibili.com/all?keyword=鸣潮+奥古斯塔+展示PV',
+  'iuno': 'https://search.bilibili.com/all?keyword=鸣潮+尤诺+展示PV',
+  'phrolova': 'https://search.bilibili.com/all?keyword=鸣潮+弗洛洛+展示PV',
+  'galbrena': 'https://search.bilibili.com/all?keyword=鸣潮+嘉贝莉娜+展示PV',
+  'mornye': 'videos/mornye.mp4',
+  'lynae': 'https://search.bilibili.com/all?keyword=鸣潮+琳奈+展示PV',
+  'denia': 'https://search.bilibili.com/all?keyword=鸣潮+达妮娅+展示PV',
+  'chisa': 'https://search.bilibili.com/all?keyword=鸣潮+千咲+展示PV',
+  'buling': 'https://search.bilibili.com/all?keyword=鸣潮+卜灵+展示PV',
+  'qiuyuan': 'https://search.bilibili.com/all?keyword=鸣潮+仇远+展示PV',
+  'lupa': 'videos/lupa.mp4',
+  'lucy': 'https://search.bilibili.com/all?keyword=鸣潮+露西+展示PV',
+  'rebecca': 'https://search.bilibili.com/all?keyword=鸣潮+丽贝卡+展示PV',
+  'lucilla': 'https://search.bilibili.com/all?keyword=鸣潮+洛瑟菈+展示PV',
+  'luhesi': 'https://search.bilibili.com/all?keyword=鸣潮+陆赫斯+展示PV'
+};
+
+// ==================== RENDER ====================
+const grid = document.getElementById('charGrid');
+const countBadge = document.getElementById('charCount');
+const modalOverlay = document.getElementById('modalOverlay');
+const modal = document.getElementById('modal');
+
+const elementIcons = {
+  Spectro: '✦', Havoc: '◆', Fusion: '♨',
+  Glacio: '❄', Aero: '☴', Electro: '⚡'
+};
+
+const elementGradients = {
+  Spectro: 'linear-gradient(135deg, #3d3520 0%, #5a4a1a 50%, #3d2e00 100%)',
+  Havoc: 'linear-gradient(135deg, #1a0a2e 0%, #2d1045 50%, #1a0a30 100%)',
+  Fusion: 'linear-gradient(135deg, #3d1a0a 0%, #5a2810 50%, #4d1a08 100%)',
+  Glacio: 'linear-gradient(135deg, #0a1a2d 0%, #0f2845 50%, #081830 100%)',
+  Aero: 'linear-gradient(135deg, #0a2d1a 0%, #104528 50%, #083018 100%)',
+  Electro: 'linear-gradient(135deg, #1a0a3d 0%, #2d105a 50%, #1a084d 100%)'
+};
+
+function renderCards(filteredChars) {
+  grid.innerHTML = '';
+  filteredChars.forEach((char, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = `${i * 0.05}s`;
+    card.onclick = () => openModal(char);
+
+    const stars = '★'.repeat(char.rarity);
+    const gradient = char.imageGradient || elementGradients[char.element];
+    const imgUrl = characterImages[char.id];
+
+    const imageHTML = imgUrl
+      ? `<div class="card-image-wrapper" style="background:${gradient}"><img class="card-image" src="${imgUrl}" alt="${char.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.querySelector('.card-fallback').style.display='flex'"><div class="card-fallback" style="display:none"><span class="element-symbol">${elementIcons[char.element]}</span><span class="char-initial">${char.name[0]}</span></div><span class="rarity-stars" style="color:${char.rarity >= 5 ? '#FFD700' : '#b8b8ff'}">${stars}</span></div>`
+      : `<div class="card-image-placeholder" style="background:${gradient}"><span class="element-symbol">${elementIcons[char.element]}</span><span class="char-initial">${char.name[0]}</span><span class="rarity-stars" style="color:${char.rarity >= 5 ? '#FFD700' : '#b8b8ff'}">${stars}</span></div>`;
+
+    card.innerHTML = `
+      ${imageHTML}
+      <div class="card-info">
+        <span class="element-tag ${char.element}">${elementIcons[char.element]} ${char.elementCN} · ${char.element}</span>
+        <h2>${char.name}</h2>
+        <p class="weapon">🗡 ${char.weapon} · ${char.faction} · ${char.gender}</p>
+        <p class="desc">${char.desc}</p>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  countBadge.textContent = `共 ${filteredChars.length} 位共鸣者`;
+}
+
+function openModal(char) {
+  const stars = '★'.repeat(char.rarity);
+  const gradient = char.imageGradient || elementGradients[char.element];
+  const imgUrl = characterImages[char.id];
+
+  const portraitHTML = imgUrl
+    ? `<img class="modal-portrait" src="${imgUrl}" alt="${char.name}" style="background:${gradient}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="modal-portrait-placeholder" style="background:${gradient};display:none">${elementIcons[char.element]}</div>`
+    : `<div class="modal-portrait-placeholder" style="background:${gradient};font-size:5rem">${elementIcons[char.element]}</div>`;
+
+  modal.innerHTML = `
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      ${portraitHTML}
+      <div class="modal-meta">
+        <h2>${char.name} <span style="color:${char.rarity>=5?'#FFD700':'#b8b8ff'}">${stars}</span></h2>
+        <p style="color:var(--text-secondary)">${char.nameEn}</p>
+        <span class="title-tag ${char.element}" style="background:rgba(${char.element==='Spectro'?'255,215,0':char.element==='Havoc'?'199,125,255':char.element==='Fusion'?'255,107,107':char.element==='Glacio'?'126,200,227':char.element==='Aero'?'127,255,127':'180,77,255'},0.15);color:${char.element==='Spectro'?'#FFD700':char.element==='Havoc'?'#C77DFF':char.element==='Fusion'?'#FF6B6B':char.element==='Glacio'?'#7EC8E3':char.element==='Aero'?'#7FFF7F':'#b44dff'}">${elementIcons[char.element]} ${char.elementCN} · ${char.element}</span>
+        ${char.role.split('/').map(r => `<span class="title-tag" style="background:rgba(255,255,255,0.06);color:var(--text-secondary)">${r.trim()}</span>`).join('')}
+      </div>
+    </div>
+    <div class="modal-body">
+      <h3>📋 基本信息</h3>
+      <div class="detail-grid">
+        <div class="detail-item"><div class="label">武器类型</div><div class="value">${char.weapon}</div></div>
+        <div class="detail-item"><div class="label">稀有度</div><div class="value">${stars}</div></div>
+        <div class="detail-item"><div class="label">所属阵营</div><div class="value">${char.faction}</div></div>
+        <div class="detail-item"><div class="label">性别</div><div class="value">${char.gender}</div></div>
+        <div class="detail-item"><div class="label">定位</div><div class="value">${char.role}</div></div>
+        <div class="detail-item"><div class="label">生日</div><div class="value">${char.birth}</div></div>
+      </div>
+      <h3>📖 角色简介</h3>
+      <p>${char.desc}</p>
+      <h3>📜 背景故事</h3>
+      <p>${char.story}</p>
+      <h3>⚔️ 核心技能</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+        ${char.skills.map(s => `<span style="background:rgba(255,255,255,0.04);padding:6px 14px;border-radius:16px;font-size:0.88rem">${s}</span>`).join('')}
+      </div>
+      <h3>👥 推荐配队</h3>
+      ${renderTeams(char)}
+      <h3>🎬 PV / 角色展示视频</h3>
+      ${renderVideo(char)}
+    </div>
+  `;
+  modalOverlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modalOverlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function renderTeams(char) {
+  const teams = characterTeams[char.id];
+  if (!teams || teams.length === 0) {
+    return '<p style="color:var(--text-secondary);font-size:0.88rem">暂无配队数据</p>';
+  }
+  return `
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+      ${teams.map(team => `
+        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:14px 16px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+            <span style="background:var(--gold);color:#000;padding:2px 10px;border-radius:10px;font-size:0.75rem;font-weight:700;letter-spacing:1px">${team.name}</span>
+            ${team.members.map(m => `<span style="background:rgba(255,255,255,0.06);padding:3px 10px;border-radius:10px;font-size:0.82rem;color:var(--text)">${m}</span>`).join('<span style="color:var(--text-secondary);font-size:0.7rem">+</span>')}
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.82rem;margin:0;line-height:1.5">${team.desc}</p>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderVideo(char) {
+  const videoUrl = characterVideos[char.id];
+  if (!videoUrl) {
+    return '<p style="color:var(--text-secondary);font-size:0.88rem">暂无PV视频数据</p>';
+  }
+  if (videoUrl.startsWith('videos/') || videoUrl.endsWith('.mp4')) {
+    return `
+      <div style="margin-top:8px;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000">
+        <video width="100%" height="100%" controls controlsList="nodownload"
+          style="display:block"
+          poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='405'%3E%3Crect fill='%231a1a2e' width='720' height='405'/%3E%3Ctext x='360' y='210' text-anchor='middle' fill='%23888' font-size='20'%3E${char.name} PV%3C/text%3E%3C/svg%3E">
+          <source src="${videoUrl}" type="video/mp4">
+          您的浏览器不支持视频播放
+        </video>
+      </div>`;
+  }
+  if (videoUrl.includes('bilibili.com/video/')) {
+    const bvMatch = videoUrl.match(/BV[a-zA-Z0-9]+/);
+    if (bvMatch) {
+      return `
+      <div style="margin-top:8px;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000">
+        <iframe width="100%" height="100%" src="https://player.bilibili.com/player.html?bvid=${bvMatch[0]}&page=1&high_quality=1"
+          title="PV Video" frameborder="0" allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          style="display:block"></iframe>
+      </div>`;
+    }
+  }
+  if (videoUrl.includes('watch?v=')) {
+    const videoId = videoUrl.split('watch?v=')[1]?.split('&')[0];
+    return `
+      <div style="margin-top:8px;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#000">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/${videoId}"
+          title="PV Video" frameborder="0" allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          style="display:block"></iframe>
+      </div>`;
+  }
+  const isBilibili = videoUrl.includes('bilibili.com');
+  const platform = isBilibili ? 'B站' : 'YouTube';
+  const color = isBilibili ? '#fb7299' : '#ff4444';
+  return `
+    <div style="margin-top:8px">
+      <a href="${videoUrl}" target="_blank" rel="noopener"
+        style="display:inline-flex;align-items:center;gap:8px;background:rgba(${isBilibili ? '251,114,153' : '255,0,0'},0.15);border:1px solid ${color}44;border-radius:10px;padding:10px 18px;color:${color};text-decoration:none;font-weight:600;font-size:0.9rem;transition:all 0.2s"
+        onmouseover="this.style.background='rgba(${isBilibili ? '251,114,153' : '255,0,0'},0.25)'"
+        onmouseout="this.style.background='rgba(${isBilibili ? '251,114,153' : '255,0,0'},0.15)'">
+        <span style="font-size:1.2rem">▶</span> 在 ${platform} 搜索 ${char.name} PV
+      </a>
+    </div>`;
+}
+
+modalOverlay.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) closeModal();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ==================== FILTER & SEARCH ====================
+let activeElement = 'All';
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeElement = btn.dataset.element;
+    applyFilters();
+  });
+});
+
+document.getElementById('searchBox').addEventListener('input', applyFilters);
+
+function applyFilters() {
+  const query = document.getElementById('searchBox').value.toLowerCase().trim();
+  let filtered = characters;
+
+  if (activeElement !== 'All') {
+    filtered = filtered.filter(c => c.element === activeElement);
+  }
+
+  if (query) {
+    filtered = filtered.filter(c =>
+      c.name.includes(query) ||
+      c.nameEn.toLowerCase().includes(query) ||
+      c.element.includes(query) ||
+      c.weapon.includes(query) ||
+      c.faction.includes(query)
+    );
+  }
+
+  renderCards(filtered);
+}
+
+// ==================== INIT ====================
+renderCards(characters);
+</script>
+</body>
+</html>
